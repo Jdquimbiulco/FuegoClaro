@@ -1,0 +1,10 @@
+\babel@toc {spanish}{}\relax 
+\contentsline {figure}{\numberline {1}{\ignorespaces Flujo simplificado de armonización. El detalle de cada etapa se describe en las subsecciones siguientes y en el Anexo B.}}{21}{figure.caption.9}%
+\contentsline {figure}{\numberline {2}{\ignorespaces Arquitectura lógica simplificada. El diagrama detallado se encuentra en el Anexo~A.}}{28}{figure.caption.18}%
+\contentsline {figure}{\numberline {3}{\ignorespaces Arquitectura por capas. Las fuentes externas alimentan la cadena de preparación; la API no consulta FIRMS en tiempo de petición.}}{51}{figure.caption.36}%
+\contentsline {figure}{\numberline {4}{\ignorespaces Topología de despliegue. El frontend y el backend pueden vivir en hosts distintos; el volumen de datos es compartido por el backend y el planificador.}}{52}{figure.caption.38}%
+\contentsline {figure}{\numberline {5}{\ignorespaces Dashboard principal. KPIs de detecciones, balance VIIRS/MODIS, FRP y alta confiabilidad; serie mensual por sensor; distribución de confianza, regiones naturales, provincias con más registros y telemetría reciente.}}{56}{figure.caption.41}%
+\contentsline {figure}{\numberline {6}{\ignorespaces Mapa interactivo con detecciones agrupadas, capas de riesgo, áreas protegidas del SNAP y alertas ambientales. El mapa base Esri y los controles de capas se muestran en la interfaz actual.}}{57}{figure.caption.42}%
+\contentsline {figure}{\numberline {7}{\ignorespaces Calendario de noviembre de 2026. Intensidad relativa por día, con desglose por sensor y detalle del día seleccionado; la ventana llega hasta el 12 de noviembre.}}{58}{figure.caption.43}%
+\contentsline {figure}{\numberline {8}{\ignorespaces Comparador MODIS/VIIRS. Totales, cobertura, días activos y serie mensual con el mismo periodo y territorio para ambos sensores.}}{59}{figure.caption.44}%
+\contentsline {figure}{\numberline {9}{\ignorespaces Página de metodología. Fuentes, cadena de armonización, confianza, límites y acceso al anexo técnico de reproducibilidad.}}{60}{figure.caption.45}%

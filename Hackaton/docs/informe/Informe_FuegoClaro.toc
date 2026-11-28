@@ -1,0 +1,181 @@
+\babel@toc {spanish}{}\relax 
+\contentsline {section}{Ficha técnica del proyecto}{1}{Doc-Start}%
+\contentsline {section}{\numberline {1}Resumen ejecutivo}{9}{section.1}%
+\contentsline {subsection}{\numberline {1.1}Descripción general del proyecto}{9}{subsection.1.1}%
+\contentsline {subsection}{\numberline {1.2}Problema identificado}{9}{subsection.1.2}%
+\contentsline {subsection}{\numberline {1.3}Solución propuesta}{9}{subsection.1.3}%
+\contentsline {subsection}{\numberline {1.4}Principales funcionalidades}{10}{subsection.1.4}%
+\contentsline {subsection}{\numberline {1.5}Resultados obtenidos}{10}{subsection.1.5}%
+\contentsline {section}{\numberline {2}Introducción}{11}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Contexto del proyecto}{11}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}Importancia del monitoreo de focos de calor}{11}{subsection.2.2}%
+\contentsline {subsection}{\numberline {2.3}Uso de tecnologías satelitales}{11}{subsection.2.3}%
+\contentsline {subsection}{\numberline {2.4}Justificación del proyecto}{11}{subsection.2.4}%
+\contentsline {subsection}{\numberline {2.5}Alcance de la solución}{12}{subsection.2.5}%
+\contentsline {section}{\numberline {3}Planteamiento del problema}{12}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Descripción del problema}{12}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}Diferencias entre los datos MODIS y VIIRS}{13}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.3}Problemática de integración de datos}{13}{subsection.3.3}%
+\contentsline {subsection}{\numberline {3.4}Usuarios beneficiarios}{14}{subsection.3.4}%
+\contentsline {subsection}{\numberline {3.5}Pregunta o problema de investigación}{14}{subsection.3.5}%
+\contentsline {section}{\numberline {4}Objetivos}{14}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Objetivo general}{14}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}Objetivos específicos}{14}{subsection.4.2}%
+\contentsline {section}{\numberline {5}Marco teórico y científico}{15}{section.5}%
+\contentsline {subsection}{\numberline {5.1}Teledetección satelital}{15}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}Detección de anomalías térmicas}{15}{subsection.5.2}%
+\contentsline {subsection}{\numberline {5.3}Sensor MODIS}{16}{subsection.5.3}%
+\contentsline {subsection}{\numberline {5.4}Sensor VIIRS}{16}{subsection.5.4}%
+\contentsline {subsection}{\numberline {5.5}Diferencias entre MODIS y VIIRS}{16}{subsection.5.5}%
+\contentsline {subsection}{\numberline {5.6}Resolución espacial y temporal}{16}{subsection.5.6}%
+\contentsline {subsection}{\numberline {5.7}Limitaciones de los sensores}{16}{subsection.5.7}%
+\contentsline {subsection}{\numberline {5.8}Armonización de datos satelitales}{17}{subsection.5.8}%
+\contentsline {subsection}{\numberline {5.9}Aplicaciones en el monitoreo de incendios}{17}{subsection.5.9}%
+\contentsline {section}{\numberline {6}Fuentes de datos NASA}{17}{section.6}%
+\contentsline {subsection}{\numberline {6.1}Plataformas oficiales utilizadas}{18}{subsection.6.1}%
+\contentsline {subsection}{\numberline {6.2}Datasets MODIS utilizados}{18}{subsection.6.2}%
+\contentsline {subsection}{\numberline {6.3}Datasets VIIRS utilizados}{18}{subsection.6.3}%
+\contentsline {subsection}{\numberline {6.4}Variables y atributos de los datos}{19}{subsection.6.4}%
+\contentsline {subsection}{\numberline {6.5}Cobertura geográfica y temporal}{19}{subsection.6.5}%
+\contentsline {subsection}{\numberline {6.6}Métodos de adquisición de datos}{20}{subsection.6.6}%
+\contentsline {subsection}{\numberline {6.7}Licencias y condiciones de utilización}{20}{subsection.6.7}%
+\contentsline {subsection}{\numberline {6.8}Referencias oficiales de NASA}{20}{subsection.6.8}%
+\contentsline {section}{\numberline {7}Metodología de armonización}{20}{section.7}%
+\contentsline {subsection}{\numberline {7.1}Descripción de la metodología}{20}{subsection.7.1}%
+\contentsline {subsection}{\numberline {7.2}Adquisición de datos}{21}{subsection.7.2}%
+\contentsline {subsection}{\numberline {7.3}Limpieza y preprocesamiento}{21}{subsection.7.3}%
+\contentsline {subsection}{\numberline {7.4}Normalización de atributos}{21}{subsection.7.4}%
+\contentsline {subsection}{\numberline {7.5}Armonización espacial}{22}{subsection.7.5}%
+\contentsline {subsection}{\numberline {7.6}Armonización temporal}{22}{subsection.7.6}%
+\contentsline {subsection}{\numberline {7.7}Comparación de detecciones MODIS y VIIRS}{22}{subsection.7.7}%
+\contentsline {subsection}{\numberline {7.8}Tratamiento de diferencias y limitaciones}{22}{subsection.7.8}%
+\contentsline {subsection}{\numberline {7.9}Validación del procedimiento}{22}{subsection.7.9}%
+\contentsline {subsection}{\numberline {7.10}Generación de datos armonizados}{23}{subsection.7.10}%
+\contentsline {section}{\numberline {8}Análisis de datos}{23}{section.8}%
+\contentsline {subsection}{\numberline {8.1}Análisis exploratorio}{23}{subsection.8.1}%
+\contentsline {subsection}{\numberline {8.2}Distribución espacial de focos de calor}{24}{subsection.8.2}%
+\contentsline {subsection}{\numberline {8.3}Distribución temporal}{25}{subsection.8.3}%
+\contentsline {subsection}{\numberline {8.4}Comparación estadística entre sensores}{25}{subsection.8.4}%
+\contentsline {subsection}{\numberline {8.5}Visualización de resultados}{26}{subsection.8.5}%
+\contentsline {subsection}{\numberline {8.6}Modelos predictivos o probabilísticos}{26}{subsection.8.6}%
+\contentsline {subsubsection}{\numberline {8.6.1}Eventos espaciotemporales}{26}{subsubsection.8.6.1}%
+\contentsline {subsubsection}{\numberline {8.6.2}Anomalías estadísticas}{26}{subsubsection.8.6.2}%
+\contentsline {subsubsection}{\numberline {8.6.3}Modelo de riesgo}{27}{subsubsection.8.6.3}%
+\contentsline {subsubsection}{\numberline {8.6.4}Riesgo publicado y alertas ambientales}{27}{subsubsection.8.6.4}%
+\contentsline {subsection}{\numberline {8.7}Interpretación y limitaciones del análisis}{27}{subsection.8.7}%
+\contentsline {section}{\numberline {9}Arquitectura y diseño del sistema}{28}{section.9}%
+\contentsline {subsection}{\numberline {9.1}Arquitectura general}{28}{subsection.9.1}%
+\contentsline {subsection}{\numberline {9.2}Diagrama de arquitectura}{28}{subsection.9.2}%
+\contentsline {subsection}{\numberline {9.3}Tecnologías utilizadas}{29}{subsection.9.3}%
+\contentsline {subsection}{\numberline {9.4}Diseño del frontend}{29}{subsection.9.4}%
+\contentsline {subsection}{\numberline {9.5}Diseño del backend}{29}{subsection.9.5}%
+\contentsline {subsection}{\numberline {9.6}Procesamiento y almacenamiento de datos}{30}{subsection.9.6}%
+\contentsline {subsection}{\numberline {9.7}Integración de componentes}{30}{subsection.9.7}%
+\contentsline {subsection}{\numberline {9.8}APIs y servicios externos}{30}{subsection.9.8}%
+\contentsline {subsection}{\numberline {9.9}Diseño de interfaces de usuario}{30}{subsection.9.9}%
+\contentsline {section}{\numberline {10}Implementación y desarrollo}{31}{section.10}%
+\contentsline {subsection}{\numberline {10.1}Organización del repositorio}{31}{subsection.10.1}%
+\contentsline {subsection}{\numberline {10.2}Backend: capas y módulos}{31}{subsection.10.2}%
+\contentsline {subsection}{\numberline {10.3}Endpoints implementados}{31}{subsection.10.3}%
+\contentsline {subsection}{\numberline {10.4}Frontend: vistas, estado y componentes}{32}{subsection.10.4}%
+\contentsline {subsection}{\numberline {10.5}Interfaz analítica y advertencias}{33}{subsection.10.5}%
+\contentsline {subsection}{\numberline {10.6}Scripts de datos y de aprendizaje automático}{33}{subsection.10.6}%
+\contentsline {subsection}{\numberline {10.7}Pruebas automatizadas}{34}{subsection.10.7}%
+\contentsline {subsection}{\numberline {10.8}Integración continua y despliegue}{34}{subsection.10.8}%
+\contentsline {subsection}{\numberline {10.9}Decisiones de diseño y dificultades técnicas}{35}{subsection.10.9}%
+\contentsline {section}{\numberline {11}Resultados y validación}{35}{section.11}%
+\contentsline {subsection}{\numberline {11.1}Verificación de integridad del dataset}{35}{subsection.11.1}%
+\contentsline {subsection}{\numberline {11.2}Resultados de la ventana de análisis}{36}{subsection.11.2}%
+\contentsline {subsection}{\numberline {11.3}Eventos espaciotemporales}{36}{subsection.11.3}%
+\contentsline {subsection}{\numberline {11.4}Anomalías estadísticas}{37}{subsection.11.4}%
+\contentsline {subsection}{\numberline {11.5}Riesgo publicado y alertas ambientales}{37}{subsection.11.5}%
+\contentsline {subsection}{\numberline {11.6}Validación del modelo}{37}{subsection.11.6}%
+\contentsline {subsection}{\numberline {11.7}Verificación de la API y del frontend}{38}{subsection.11.7}%
+\contentsline {subsection}{\numberline {11.8}Cumplimiento de los requisitos del reto}{39}{subsection.11.8}%
+\contentsline {subsection}{\numberline {11.9}Síntesis de resultados}{39}{subsection.11.9}%
+\contentsline {section}{\numberline {12}Discusión}{39}{section.12}%
+\contentsline {subsection}{\numberline {12.1}Patrones territoriales y temporales}{39}{subsection.12.1}%
+\contentsline {subsection}{\numberline {12.2}Por qué los conteos MODIS y VIIRS no son equivalentes}{40}{subsection.12.2}%
+\contentsline {subsection}{\numberline {12.3}El valor de la armonización}{40}{subsection.12.3}%
+\contentsline {subsection}{\numberline {12.4}El modelo como apoyo a la priorización}{40}{subsection.12.4}%
+\contentsline {subsection}{\numberline {12.5}Relación con productos oficiales}{41}{subsection.12.5}%
+\contentsline {subsection}{\numberline {12.6}Lecciones aprendidas}{41}{subsection.12.6}%
+\contentsline {section}{\numberline {13}Limitaciones y consideraciones éticas}{41}{section.13}%
+\contentsline {subsection}{\numberline {13.1}Limitaciones de los datos}{41}{subsection.13.1}%
+\contentsline {subsection}{\numberline {13.2}Limitaciones metodológicas}{42}{subsection.13.2}%
+\contentsline {subsection}{\numberline {13.3}Limitaciones del modelo}{42}{subsection.13.3}%
+\contentsline {subsection}{\numberline {13.4}Limitaciones del producto}{42}{subsection.13.4}%
+\contentsline {subsection}{\numberline {13.5}Consideraciones éticas y de comunicación}{43}{subsection.13.5}%
+\contentsline {subsection}{\numberline {13.6}Privacidad, licencias y uso responsable}{43}{subsection.13.6}%
+\contentsline {section}{\numberline {14}Impacto y beneficios}{43}{section.14}%
+\contentsline {subsection}{\numberline {14.1}Beneficios para la gestión de riesgo}{43}{subsection.14.1}%
+\contentsline {subsection}{\numberline {14.2}Beneficios para investigación y educación}{43}{subsection.14.2}%
+\contentsline {subsection}{\numberline {14.3}Beneficios para la transparencia}{44}{subsection.14.3}%
+\contentsline {subsection}{\numberline {14.4}Contribución potencial a los Objetivos de Desarrollo Sostenible}{44}{subsection.14.4}%
+\contentsline {subsection}{\numberline {14.5}Escalabilidad y replicabilidad}{44}{subsection.14.5}%
+\contentsline {subsection}{\numberline {14.6}Beneficios medibles y no medibles}{44}{subsection.14.6}%
+\contentsline {section}{\numberline {15}Trabajo futuro y recomendaciones}{45}{section.15}%
+\contentsline {subsection}{\numberline {15.1}Validación externa y área quemada}{45}{subsection.15.1}%
+\contentsline {subsection}{\numberline {15.2}Mejoras en datos e ingesta}{45}{subsection.15.2}%
+\contentsline {subsection}{\numberline {15.3}Mejoras en el modelo}{45}{subsection.15.3}%
+\contentsline {subsection}{\numberline {15.4}Mejoras en el producto}{45}{subsection.15.4}%
+\contentsline {subsection}{\numberline {15.5}Sostenibilidad y gobernanza}{46}{subsection.15.5}%
+\contentsline {subsection}{\numberline {15.6}Recomendaciones para usuarios}{46}{subsection.15.6}%
+\contentsline {section}{\numberline {16}Gestión del proyecto y equipo}{46}{section.16}%
+\contentsline {subsection}{\numberline {16.1}Equipo}{46}{subsection.16.1}%
+\contentsline {subsection}{\numberline {16.2}Áreas de trabajo}{46}{subsection.16.2}%
+\contentsline {subsection}{\numberline {16.3}Fases del proyecto}{47}{subsection.16.3}%
+\contentsline {subsection}{\numberline {16.4}Colaboración y control de versiones}{47}{subsection.16.4}%
+\contentsline {subsection}{\numberline {16.5}Recursos, costos y dependencias}{47}{subsection.16.5}%
+\contentsline {subsection}{\numberline {16.6}Riesgos y mitigación}{48}{subsection.16.6}%
+\contentsline {section}{\numberline {17}Conclusiones}{48}{section.17}%
+\contentsline {subsection}{\numberline {17.1}Cumplimiento de los objetivos}{48}{subsection.17.1}%
+\contentsline {subsection}{\numberline {17.2}Aportes principales}{48}{subsection.17.2}%
+\contentsline {subsection}{\numberline {17.3}Respuesta a la pregunta de investigación}{49}{subsection.17.3}%
+\contentsline {subsection}{\numberline {17.4}Principales hallazgos}{49}{subsection.17.4}%
+\contentsline {subsection}{\numberline {17.5}Limitaciones y trabajo pendiente}{49}{subsection.17.5}%
+\contentsline {subsection}{\numberline {17.6}Reflexión final}{49}{subsection.17.6}%
+\contentsline {section}{\numberline {18}Referencias bibliográficas}{49}{section.18}%
+\contentsline {section}{\numberline {A}Arquitectura detallada}{50}{appendix.Alph1}%
+\contentsline {subsection}{\numberline {A.1}Vista de capas}{51}{subsection.Alph1.1}%
+\contentsline {subsection}{\numberline {A.2}Módulos y responsabilidades}{51}{subsection.Alph1.2}%
+\contentsline {subsection}{\numberline {A.3}Flujo de una consulta}{52}{subsection.Alph1.3}%
+\contentsline {subsection}{\numberline {A.4}Topología de despliegue}{52}{subsection.Alph1.4}%
+\contentsline {subsection}{\numberline {A.5}Modelo de datos}{52}{subsection.Alph1.5}%
+\contentsline {section}{\numberline {B}Pipeline y reproducción}{52}{appendix.Alph2}%
+\contentsline {subsection}{\numberline {B.1}Requisitos}{52}{subsection.Alph2.1}%
+\contentsline {subsection}{\numberline {B.2}Ejecución local}{53}{subsection.Alph2.2}%
+\contentsline {subsection}{\numberline {B.3}Ejecución con Docker}{53}{subsection.Alph2.3}%
+\contentsline {subsection}{\numberline {B.4}Variables de entorno}{54}{subsection.Alph2.4}%
+\contentsline {subsection}{\numberline {B.5}Ingesta y construcción del dataset}{54}{subsection.Alph2.5}%
+\contentsline {subsection}{\numberline {B.6}Dataset de riesgo y modelo}{54}{subsection.Alph2.6}%
+\contentsline {subsection}{\numberline {B.7}Verificación}{55}{subsection.Alph2.7}%
+\contentsline {subsection}{\numberline {B.8}Solución de problemas}{55}{subsection.Alph2.8}%
+\contentsline {section}{\numberline {C}Capturas de la interfaz}{55}{appendix.Alph3}%
+\contentsline {section}{\numberline {D}Tablas estadísticas complementarias}{61}{appendix.Alph4}%
+\contentsline {subsection}{\numberline {D.1}Confianza por sensor}{61}{subsection.Alph4.1}%
+\contentsline {subsection}{\numberline {D.2}Día y noche por sensor}{61}{subsection.Alph4.2}%
+\contentsline {subsection}{\numberline {D.3}Provincias con más detecciones en el dataset completo}{61}{subsection.Alph4.3}%
+\contentsline {subsection}{\numberline {D.4}Comparación por región en la ventana}{62}{subsection.Alph4.4}%
+\contentsline {subsection}{\numberline {D.5}Alertas ambientales}{62}{subsection.Alph4.5}%
+\contentsline {subsection}{\numberline {D.6}Métricas de validación y prueba}{62}{subsection.Alph4.6}%
+\contentsline {subsection}{\numberline {D.7}Umbrales de las bandas de riesgo}{63}{subsection.Alph4.7}%
+\contentsline {section}{\numberline {E}Repositorio, licencia y estructura}{63}{appendix.Alph5}%
+\contentsline {subsection}{\numberline {E.1}Enlaces y versiones}{63}{subsection.Alph5.1}%
+\contentsline {subsection}{\numberline {E.2}Licencia}{63}{subsection.Alph5.2}%
+\contentsline {subsection}{\numberline {E.3}Cómo citar}{63}{subsection.Alph5.3}%
+\contentsline {subsection}{\numberline {E.4}Estructura resumida}{63}{subsection.Alph5.4}%
+\contentsline {subsection}{\numberline {E.5}Contribución}{64}{subsection.Alph5.5}%
+\contentsline {section}{\numberline {F}Guion de demostración}{64}{appendix.Alph6}%
+\contentsline {subsection}{\numberline {F.1}Preparación}{64}{subsection.Alph6.1}%
+\contentsline {subsection}{\numberline {F.2}Guion de siete minutos}{65}{subsection.Alph6.2}%
+\contentsline {subsection}{\numberline {F.3}Preguntas frecuentes del jurado}{65}{subsection.Alph6.3}%
+\contentsline {subsection}{\numberline {F.4}Plan de contingencia}{65}{subsection.Alph6.4}%
+\contentsline {section}{\numberline {G}Manual de usuario rápido}{66}{appendix.Alph7}%
+\contentsline {subsection}{\numberline {G.1}Primeros pasos}{66}{subsection.Alph7.1}%
+\contentsline {subsection}{\numberline {G.2}Filtros}{66}{subsection.Alph7.2}%
+\contentsline {subsection}{\numberline {G.3}Vistas}{66}{subsection.Alph7.3}%
+\contentsline {subsection}{\numberline {G.4}Mapa}{66}{subsection.Alph7.4}%
+\contentsline {subsection}{\numberline {G.5}Exportación}{66}{subsection.Alph7.5}%
+\contentsline {subsection}{\numberline {G.6}Buenas prácticas}{66}{subsection.Alph7.6}%
+\contentsline {subsection}{\numberline {G.7}Problemas frecuentes}{67}{subsection.Alph7.7}%

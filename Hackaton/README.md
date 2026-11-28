@@ -7,7 +7,7 @@ Base funcional para la armonización y exploración de detecciones de focos de c
 ## Qué incluye
 
 - **Backend** (FastAPI + Pandas/NumPy + Shapely): ingesta desde NASA FIRMS, normalización canónica, validación, asignación de provincia/región natural, agregaciones, comparación de sensores, detección de anomalías (z-score + FDR) y hallazgos deterministas trazables.
-- **Frontend** (React + Vite + TypeScript + Tailwind + Leaflet + Recharts): dashboard, mapa interactivo, calendario, comparador MODIS/VIIRS, radar de anomalías, centro de hallazgos y página de metodología/procedencia.
+- **Frontend** (React + Vite + TypeScript + Tailwind + Leaflet + Recharts): dashboard, mapa interactivo con filtros cantonales y capas ambientales, calendario mensual/anual, comparador MODIS/VIIRS y metodología/procedencia. Las rutas antiguas de incendios, anomalías y hallazgos redirigen al mapa o dashboard.
 - **Datos y trazabilidad**: dataset procesado en CSV/JSON, manifiesto con procedencia/hashes/transformaciones/limitaciones y muestra offline. La MAP_KEY de FIRMS vive solo en el backend.
 
 ## Estructura
@@ -87,7 +87,7 @@ Comandos útiles:
 make docker-up       # docker compose up -d --build
 make docker-down     # docker compose down
 make docker-logs     # logs en vivo
-make docker-test     # pytest dentro del contenedor (28 passed)
+make docker-test     # ejecuta pytest dentro del contenedor
 make docker-ingest   # descarga FIRMS y reinicia el backend
 
 # Puertos alternativos si 8000/5173 están ocupados
@@ -158,8 +158,9 @@ Fuente: NASA FIRMS (MODIS Collection 6.1, VIIRS 375 m). Límites administrativos
 
 ## Documentación
 
-- `GUIA_DE_INICIO.md` — guía completa paso a paso para entender y levantar el proyecto.
-- `docs/PROMPT_MAESTRO.md` — especificación original del reto.
+- [Informe LaTeX del proyecto](docs/informe/Informe_FuegoClaro_actualizado.tex) — documentación del reto 09 en 18 apartados.
+- [Paquete LaTeX con imágenes](docs/informe/FuegoClaro_Informe_LaTeX.zip) — informe ampliado, capturas y resultados de respaldo.
+- [Actualización local](docs/08-actualizacion-local.md) — reconstruir la web después de actualizar el código.
 - `docs/01-overview.md` — arquitectura y flujo de datos.
 - `docs/02-data-model.md` — campos canónicos, confianza y manifiesto.
 - `docs/03-scientific-methods.md` — normalización, filtros, comparación y anomalías.

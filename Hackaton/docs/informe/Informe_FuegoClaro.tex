@@ -1,0 +1,2594 @@
+% =====================================================================
+%  FuegoClaro — Informe técnico y científico
+%  NASA International Space Apps Challenge 2026
+%  Sede: Sangolquí — Universidad de las Fuerzas Armadas ESPE
+%  Equipo: SputinkSP
+%  Compilar con pdflatex (dos pasadas) desde docs/informe/
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[a4paper,top=2.6cm,bottom=2.6cm,left=2.7cm,right=2.7cm,headheight=15pt]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{makecell}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage{placeins}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc,shapes.geometric}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{listings}
+\usepackage[most]{tcolorbox}
+\usepackage{colortbl}
+\usepackage{setspace}
+\usepackage{etoolbox}
+\usepackage{amsmath,amssymb}
+\usepackage{textcomp}
+
+% ---------------------------------------------------------------------
+% Paleta y estilo
+% ---------------------------------------------------------------------
+\definecolor{nasa}{HTML}{0B3D91}
+\definecolor{ember}{HTML}{E4572E}
+\definecolor{ink}{HTML}{0F172A}
+\definecolor{slate}{HTML}{475569}
+\definecolor{mist}{HTML}{F1F5F9}
+\definecolor{line}{HTML}{CBD5E1}
+\definecolor{ok}{HTML}{15803D}
+\definecolor{warn}{HTML}{B45309}
+\definecolor{bad}{HTML}{B91C1C}
+\definecolor{softblue}{HTML}{E8EEF9}
+\definecolor{softember}{HTML}{FDF0EA}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=nasa,
+  urlcolor=nasa,
+  citecolor=nasa,
+  pdftitle={FuegoClaro — Informe técnico y científico},
+  pdfauthor={Equipo SputinkSP — NASA Space Apps Challenge 2026},
+  pdfsubject={Harmonization of MODIS and VIIRS Hot Spots},
+  pdfkeywords={MODIS, VIIRS, NASA FIRMS, focos de calor, Ecuador, armonización, riesgo, machine learning}
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\setlength{\tabcolsep}{4pt}
+\setcounter{tocdepth}{2}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.16}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+
+\titleformat{\section}{\Large\bfseries\color{nasa}}{\thesection}{0.65em}{}
+\titleformat{\subsection}{\large\bfseries\color{ink}}{\thesubsection}{0.55em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\color{slate}}{\thesubsubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{2.4ex plus 1ex minus .2ex}{1.4ex}
+\titlespacing*{\subsection}{0pt}{1.8ex plus .8ex minus .2ex}{0.9ex}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{slate}{FuegoClaro · NASA Space Apps 2026}}
+\fancyhead[R]{\small\textcolor{slate}{\nouppercase{\rightmark}}}
+\fancyfoot[C]{\small\textcolor{slate}{\thepage\ de \pageref{LastPage}}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\textcolor{slate}{\thepage\ de \pageref{LastPage}}}\renewcommand{\headrulewidth}{0pt}}
+
+\captionsetup{font=small,labelfont=bf,justification=centering}
+\setlist[itemize]{leftmargin=1.5em,itemsep=0.15em,topsep=0.25em}
+\setlist[enumerate]{leftmargin=1.8em,itemsep=0.15em,topsep=0.25em}
+
+\newtcolorbox{aviso}[1][]{
+  enhanced,breakable,colback=softember,colframe=ember!75,
+  fonttitle=\bfseries,title={#1},boxrule=0.6pt,arc=2pt,
+  left=7pt,right=7pt,top=5pt,bottom=5pt
+}
+\newtcolorbox{nota}[1][]{
+  enhanced,breakable,colback=softblue,colframe=nasa!65,
+  fonttitle=\bfseries,title={#1},boxrule=0.6pt,arc=2pt,
+  left=7pt,right=7pt,top=5pt,bottom=5pt
+}
+\newtcolorbox{ficha}[1][]{
+  enhanced,breakable,colback=white,colframe=line,
+  fonttitle=\bfseries\color{white},colbacktitle=nasa,
+  title={#1},boxrule=0.5pt,arc=2pt,
+  left=7pt,right=7pt,top=5pt,bottom=5pt
+}
+
+\lstset{
+  basicstyle=\ttfamily\small,
+  breaklines=true,
+  frame=single,
+  rulecolor=\color{line},
+  backgroundcolor=\color{mist},
+  keywordstyle=\color{nasa}\bfseries,
+  commentstyle=\color{slate}\itshape,
+  stringstyle=\color{ember},
+  showstringspaces=false,
+  columns=fullflexible,
+  upquote=true,
+  literate={á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1 {ñ}{{\~n}}1 {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1 {Ñ}{{\~N}}1
+}
+
+\tikzset{
+  caja/.style={draw=line,fill=white,rounded corners=2pt,align=center,font=\small,inner sep=5pt},
+  cajanasa/.style={draw=nasa!55,fill=softblue,rounded corners=2pt,align=center,font=\small,inner sep=5pt},
+  cajaember/.style={draw=ember!65,fill=softember,rounded corners=2pt,align=center,font=\small,inner sep=5pt},
+  flecha/.style={-{Latex[length=2.2mm]},draw=slate,line width=0.7pt},
+  flechagruesa/.style={-{Latex[length=2.6mm]},draw=nasa,line width=1.0pt}
+}
+
+% Atajos de cifras verificadas
+\newcommand{\fechaCorte}{12 de noviembre de 2026}
+\newcommand{\Ntotal}{116\,729}
+\newcommand{\Nmodis}{20\,382}
+\newcommand{\Nviirs}{96\,347}
+\newcommand{\Nventana}{17\,562}
+\newcommand{\NventanaModis}{2\,664}
+\newcommand{\NventanaViirs}{14\,898}
+\newcommand{\Nceldas}{2\,066}
+\newcommand{\Neventos}{8\,222}
+\newcommand{\Nsnap}{81}
+\newcommand{\Nalertas}{189}
+\newcommand{\ROCcero}{0,9128}
+\newcommand{\PRcero}{0,1504}
+\newcommand{\ROCseven}{0,8825}
+\newcommand{\PRseven}{0,3177}
+
+\begin{document}
+\shorthandoff{<>}
+
+% =====================================================================
+% PORTADA
+% =====================================================================
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[nasa] (current page.north west) rectangle ([yshift=-5.9cm]current page.north east);
+  \fill[ember] ([yshift=-5.9cm]current page.north west) rectangle ([yshift=-6.12cm]current page.north east);
+  \node[anchor=north west,text=white,align=left,font=\bfseries\small]
+    at ([xshift=2.2cm,yshift=-1.15cm]current page.north west)
+    {NASA INTERNATIONAL SPACE APPS CHALLENGE 2026};
+  \node[anchor=north west,text=white,align=left,font=\bfseries\Large,text width=15.5cm]
+    at ([xshift=2.2cm,yshift=-2.05cm]current page.north west)
+    {HARMONIZATION OF MODIS AND VIIRS HOT SPOTS};
+  \node[anchor=north west,text=white,align=left,font=\small]
+    at ([xshift=2.2cm,yshift=-3.55cm]current page.north west)
+    {Sangolquí · Universidad de las Fuerzas Armadas ESPE · Equipo SputinkSP};
+  \node[anchor=north west,text=white!85,align=left,font=\footnotesize,text width=15.5cm]
+    at ([xshift=2.2cm,yshift=-4.45cm]current page.north west)
+    {Reto: armonizar registros de focos activos MODIS y VIIRS en una aplicación web para estudiar patrones y periodos críticos.};
+\end{tikzpicture}
+
+\vspace*{6.7cm}
+\begin{center}
+  {\color{ember}\rule{2.2cm}{2.2pt}}\hspace{0.6em}{\color{nasa}\rule{8.5cm}{2.2pt}}\\[0.9em]
+  {\fontsize{40}{44}\selectfont\bfseries\color{ink} FuegoClaro}\\[0.35em]
+  {\large\color{slate} Plataforma de armonización, exploración y análisis\\[0.15em]
+  de focos de calor satelitales en Ecuador}\\[1.1em]
+  {\color{slate}\small Informe técnico y científico · Versión 1.0}\\[0.2em]
+  {\color{slate}\small 15 de noviembre de 2026}
+\end{center}
+
+\vfill
+\begin{center}
+\begin{tabular}{@{}p{3.2cm}p{10.2cm}@{}}
+\toprule
+\textbf{Sede} & Sangolquí — Universidad de las Fuerzas Armadas ESPE \\
+\textbf{Equipo} & SputinkSP \\
+\textbf{Proyecto} & FuegoClaro \\
+\textbf{Reto} & Harmonization of MODIS and VIIRS Hot Spots \\
+\textbf{Fecha} & 15 de noviembre de 2026 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{0.8em}
+\begin{center}
+\small
+\begin{tabular}{@{}p{10.3cm}@{}}
+\textbf{Integrantes:} Juan Diego Quimbiulco, Erick Obando, Gabriel López,\\
+Marcelo, Mateo y Alexander.\\
+\textit{El repositorio no registra los apellidos de Marcelo, Mateo y Alexander.}
+\end{tabular}
+\end{center}
+
+\vfill
+\begin{center}
+\begin{minipage}{0.88\textwidth}
+\footnotesize\color{slate}
+\textbf{Aviso científico.} Una detección de foco de calor no equivale a un incendio confirmado ni a superficie quemada. La ausencia de detecciones no implica ausencia de fuego. Los conteos MODIS y VIIRS no son directamente comparables como área, gravedad o intensidad. FuegoClaro es una herramienta exploratoria y no un producto oficial de NASA.
+\end{minipage}
+\end{center}
+\end{titlepage}
+
+% =====================================================================
+% FICHA TÉCNICA
+% =====================================================================
+\clearpage
+\section*{Ficha técnica del proyecto}
+\addcontentsline{toc}{section}{Ficha técnica del proyecto}
+
+\begin{ficha}[Datos generales]
+\small
+\begin{tabularx}{\textwidth}{@{}L{4.3cm}X@{}}
+\toprule
+Nombre & FuegoClaro \\
+Reto & Harmonization of MODIS and VIIRS Hot Spots \\
+Evento & NASA International Space Apps Challenge 2026 \\
+Sede & Sangolquí — Universidad de las Fuerzas Armadas ESPE \\
+Equipo & SputinkSP \\
+Repositorio & \url{https://github.com/Jdquimbiulco/FuegoClaro} \\
+Licencia & MIT \\
+Versión de datos & \texttt{fuegoclaro-20261113T003529Z} \\
+Versión del modelo & \texttt{fuegoclaro-risk-20261114T225413Z} \\
+Periodo del dataset & 2022-01-01 a \fechaCorte \\
+Cobertura & Ecuador continental e insular; 24 provincias y 4 regiones naturales \\
+Registros publicados & \Ntotal{} detecciones canónicas \\
+Sensores & MODIS Collection 6.1 (~1 km) y VIIRS 375 m (NOAA-20) \\
+Backend & Python 3.12, FastAPI, Pandas, NumPy, Shapely, scikit-learn \\
+Frontend & React 19, TypeScript, Vite, Tailwind, Leaflet, Recharts \\
+Pruebas & 38 pruebas de backend aprobadas en Docker \\
+\bottomrule
+\end{tabularx}
+\end{ficha}
+
+\begin{nota}[Cómo leer este informe]
+Este documento describe el estado real del repositorio y de los artefactos generados al 15 de noviembre de 2026. Las cifras provienen de \texttt{data/processed/manifest.json}, de los artefactos de \texttt{data/processed/ml/}, de los GeoJSON publicados y de consultas directas a la API local. No se presentan endpoints, resultados ni métricas que no existan en el proyecto. Cuando un objetivo no se cumplió por completo, se indica de forma explícita.
+\end{nota}
+
+\begingroup
+\setlength{\parskip}{0pt}
+\tableofcontents
+\clearpage
+\listoffigures
+\clearpage
+\listoftables
+\endgroup
+\clearpage
+
+% =====================================================================
+% 1. RESUMEN EJECUTIVO
+% =====================================================================
+\section{Resumen ejecutivo}
+
+\subsection{Descripción general del proyecto}
+FuegoClaro es una aplicación web y una API para armonizar, explorar y analizar detecciones de focos de calor de los sensores MODIS y VIIRS sobre Ecuador. El sistema ingesta datos públicos de NASA FIRMS, los normaliza a un esquema canónico, los valida, les asigna provincia y región natural, y los publica mediante una API REST y una interfaz interactiva. Sobre esa base se construyeron agregaciones temporales y territoriales, comparación de sensores, detección estadística de anomalías, agrupamiento espaciotemporal de detecciones en eventos, cruce con áreas protegidas del SNAP y un modelo de probabilidad de detección futura por celda de $0{,}1^\circ$ y día.
+
+El proyecto se desarrolló para el reto \emph{Harmonization of MODIS and VIIRS Hot Spots} de NASA Space Apps Challenge 2026, sede Sangolquí — ESPE. La propuesta no intenta convertir ambos sensores en uno solo ni inventar un índice único de gravedad. Su principio central es conservar las diferencias físicas y metodológicas entre MODIS y VIIRS, documentarlas y ofrecer herramientas para compararlos con el mismo periodo, territorio y filtros.
+
+\subsection{Problema identificado}
+Los datos de focos de calor están disponibles, pero no son directamente comparables. MODIS y VIIRS tienen resoluciones espaciales distintas, algoritmos de detección distintos, horarios de pasada distintos y escalas de confianza que no significan lo mismo. Un conteo mayor de VIIRS no implica más superficie quemada: puede reflejar píxeles más pequeños, mayor sensibilidad o una órbita diferente. Además, una detección térmica puede corresponder a un incendio, a una quema agrícola, a una actividad industrial, a una superficie recalentada o a una anomalía volcánica.
+
+En Ecuador, esa dificultad se suma a la dispersión de fuentes, la falta de una capa canónica única, el uso de zonas horarias distintas (UTC-5 continental y UTC-6 Galápagos) y la necesidad de distinguir entre detección, evento agrupado, incendio confirmado y superficie quemada. Sin una herramienta que declare esas diferencias, los conteos pueden interpretarse de forma errónea.
+
+\subsection{Solución propuesta}
+FuegoClaro implementa una cadena reproducible con cinco resultados principales:
+\begin{enumerate}
+  \item \textbf{Dataset canónico}: \Ntotal{} detecciones normalizadas de MODIS y VIIRS, con procedencia, confianza original, hora local, provincia, región y hash de integridad.
+  \item \textbf{API analítica}: endpoints para detecciones, series, calendario, comparación, anomalías, eventos, riesgo, áreas protegidas, alertas ambientales y exportación CSV.
+  \item \textbf{Interfaz web}: dashboard, mapa multicapa, calendario, comparador MODIS/VIIRS y página de metodología, con filtros sincronizados en la URL.
+  \item \textbf{Analítica avanzada}: detección de anomalías por z-score y control FDR, agrupamiento ST-DBSCAN de detecciones en eventos y cruce con \Nsnap{} áreas protegidas del SNAP.
+  \item \textbf{Modelo probabilístico}: ocho modelos de gradient boosting, uno por horizonte de 0 a 7 días, con calibración isotónica, umbrales relativos y métricas de validación y prueba.
+\end{enumerate}
+
+\subsection{Principales funcionalidades}
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}L{3.5cm}L{7.6cm}L{3.9cm}@{}}
+\toprule
+\textbf{Módulo} & \textbf{Qué permite hacer} & \textbf{Estado} \\
+\midrule
+Dashboard & Ver totales, días activos, serie mensual, regiones, provincias, confianza y últimas observaciones. & Implementado \\
+Mapa & Explorar detecciones con agrupamiento visual, capas de riesgo, SNAP y alertas; exportar datos. & Implementado \\
+Calendario & Revisar el conteo diario y la intensidad relativa por mes, con desglose por sensor. & Implementado \\
+Comparador & Contrastar MODIS y VIIRS con el mismo periodo y territorio, cobertura, confianza y series. & Implementado \\
+Metodología & Consultar fuentes, pipeline, confianza, límites, API y comandos de reproducción. & Implementado \\
+Eventos & Agrupar detecciones con ST-DBSCAN y clasificar alertas rojas, medias y quemas menores. & Implementado en API y mapa \\
+Riesgo ML & Publicar celdas de susceptibilidad y consultar probabilidad puntual a 0--7 días. & Implementado \\
+Alertas ambientales & Cruzar riesgo y eventos con áreas protegidas del SNAP. & Implementado \\
+\bottomrule
+\end{tabularx}
+\caption{Módulos principales y estado de implementación.}
+\label{tab:modulos}
+\end{table}
+
+\subsection{Resultados obtenidos}
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}L{7.1cm}R{3.6cm}L{4.3cm}@{}}
+\toprule
+\textbf{Indicador} & \textbf{Valor} & \textbf{Fuente} \\
+\midrule
+Detecciones canónicas publicadas & \Ntotal & \texttt{manifest.json} \\
+Detecciones MODIS & \Nmodis & \texttt{manifest.json} \\
+Detecciones VIIRS & \Nviirs & \texttt{manifest.json} \\
+Periodo cubierto & 2022-01-01 a 2026-11-12 & \texttt{manifest.json} \\
+Provincias y regiones & 24 y 4 & \texttt{/meta} \\
+Detecciones en la ventana por defecto & \Nventana & \texttt{/stats/summary} \\
+Días con actividad en esa ventana & 351 de 365 & \texttt{/stats/summary} \\
+Eventos agrupados en esa ventana & \Neventos & \texttt{/fire-events} \\
+Celdas de riesgo publicadas & \Nceldas & \texttt{susceptibility.json} \\
+Áreas protegidas SNAP & \Nsnap & \texttt{/protected-areas} \\
+Alertas ambientales calculadas & \Nalertas & \texttt{/environmental-alerts} \\
+Anomalías marcadas & 73 de 2\,654 pruebas & \texttt{/anomalies} \\
+ROC-AUC de prueba, horizonte 0 & \ROCcero & \texttt{risk\_\allowbreak{}model\_\allowbreak{}metrics.json} \\
+ROC-AUC de prueba, horizonte 7 & \ROCseven & \texttt{risk\_\allowbreak{}model\_\allowbreak{}metrics.json} \\
+Pruebas de backend & 38 aprobadas & Docker / pytest \\
+\bottomrule
+\end{tabularx}
+\caption{Resultados verificables del proyecto al 15 de noviembre de 2026.}
+\label{tab:resultados}
+\end{table}
+
+\begin{aviso}[Lectura correcta de los resultados]
+Un total de \Nviirs{} detecciones VIIRS frente a \Nmodis{} MODIS no significa que haya habido 4,7 veces más superficie quemada. La diferencia es coherente con píxeles de $375$ m frente a $\sim 1$ km, con distintas sensibilidades y horarios de observación. El sistema muestra conteos, no área quemada. La validación de campo y el cruce con productos de área quemada quedan fuera del alcance de esta versión.
+\end{aviso}
+
+% =====================================================================
+% 2. INTRODUCCIÓN
+% =====================================================================
+\section{Introducción}
+
+\subsection{Contexto del proyecto}
+Ecuador combina ecosistemas costeros, andinos, amazónicos e insulares en un territorio relativamente pequeño. Esa diversidad implica regímenes de humedad, temperatura, viento y vegetación muy distintos, y por tanto temporadas de quema y condiciones de propagación diferentes. La Costa y la Amazonía concentran actividad agrícola y de uso del suelo; la Sierra presenta valles interandinos y páramos; Galápagos tiene una dinámica volcánica que puede producir anomalías térmicas sin incendio.
+
+El monitoreo satelital permite observar el territorio de forma recurrente, pero no reemplaza la verificación en campo. Los productos de focos activos detectan anomalías de radiación infrarroja en el momento del sobrevuelo. Esa señal es valiosa para priorizar la observación, pero no equivale a un parte de incendio ni a una medición de área quemada.
+
+\subsection{Importancia del monitoreo de focos de calor}
+Los focos de calor permiten identificar episodios que merecen seguimiento: quemas agrícolas, incendios forestales, actividad industrial, erupciones volcánicas o superficies recalentadas. En un contexto de gestión de riesgo, la utilidad no está solo en contar detecciones, sino en responder preguntas como: ¿dónde se concentran?, ¿en qué meses?, ¿qué sensor las detectó?, ¿con qué confianza?, ¿coinciden con áreas protegidas?, ¿son persistentes en el tiempo?
+
+La información satelital también aporta transparencia: un registro con fecha, hora, coordenadas, sensor, producto, confianza y FRP puede auditarse. FuegoClaro conserva esos campos y agrega un identificador de procedencia para que cada cifra pueda rastrearse hasta el manifiesto de ingesta.
+
+\subsection{Uso de tecnologías satelitales}
+El proyecto utiliza la API \emph{Area} de NASA FIRMS, que publica detecciones de focos activos para distintos productos. Para este trabajo se usaron cuatro productos: \texttt{MODIS\_\allowbreak{}SP}, \texttt{MODIS\_\allowbreak{}NRT}, \texttt{VIIRS\_\allowbreak{}NOAA20\_\allowbreak{}SP} y \texttt{VIIRS\_\allowbreak{}NOAA20\_\allowbreak{}NRT}. Los productos \emph{SP} (procesamiento estándar) se priorizan para el histórico; los \emph{NRT} (tiempo casi real) cubren los meses recientes cuando el producto estándar aún no está disponible. La procedencia se conserva por registro.
+
+La ingesta se hace por bloques de cinco días dentro del \emph{bounding box} de Ecuador $(-92{,}5,\,-5{,}5,\,-74{,}5,\,2{,}0)$, con pausas y reintentos. Si la API rechaza la clave o la cuota, el proceso falla y no publica un dataset parcial. Esa decisión es deliberada: es preferible no actualizar a publicar datos incompletos sin advertencia.
+
+\subsection{Justificación del proyecto}
+La información de NASA FIRMS es abierta, pero su interpretación requiere contexto. Un usuario no especializado puede confundir el número de píxeles con el número de incendios; un analista puede necesitar comparar sensores sin mezclar resoluciones; un gestor territorial puede necesitar cruzar detecciones con áreas protegidas. FuegoClaro responde a esas necesidades con una capa de armonización explícita y una interfaz que declara sus límites.
+
+El proyecto también se justifica por reproducibilidad. El repositorio incluye scripts de ingesta, construcción de regiones, dataset de machine learning, entrenamiento, inferencia, pruebas y despliegue con Docker. Cualquier persona con acceso a una clave de FIRMS puede reconstruir el dataset y verificar las cifras.
+
+\subsection{Alcance de la solución}
+El alcance de esta versión es exploratorio y analítico:
+\begin{itemize}
+  \item Cubre Ecuador continental e insular, con 24 provincias, 224 cantones y 4 regiones naturales.
+  \item Cubre el periodo 2022-01-01 a 2026-11-12 para el dataset publicado.
+  \item Armoniza esquema, tiempo, territorio y calidad; no fusiona físicamente los píxeles ni estima área quemada.
+  \item Genera eventos agrupados, anomalías estadísticas, celdas de riesgo y alertas ambientales.
+  \item No reemplaza alertas oficiales, no confirma incendios y no sustituye la validación de campo.
+\end{itemize}
+
+\begin{nota}[Alcance negativo explícito]
+FuegoClaro no afirma que una detección sea un incendio, no mide hectáreas quemadas, no estima pérdidas económicas, no emite alertas oficiales y no garantiza cobertura total del territorio. La nubosidad, el humo, la geometría de observación y las limitaciones de cada sensor pueden ocultar fuegos reales.
+\end{nota}
+
+% =====================================================================
+% 3. PLANTEAMIENTO DEL PROBLEMA
+% =====================================================================
+\section{Planteamiento del problema}
+
+\subsection{Descripción del problema}
+Los registros de focos de calor de MODIS y VIIRS se publican como productos separados. Cada uno tiene su propia resolución, algoritmo, escala de confianza y horario de pasada. Integrarlos en una sola aplicación exige decisiones sobre qué campos conservar, cómo normalizar la confianza, cómo asignar territorio, cómo tratar la hora local y cómo comparar conteos sin sugerir una equivalencia que no existe.
+
+El problema no es solo técnico. También es comunicacional: una interfaz que muestre un total agregado sin advertencias puede inducir a pensar que todos los píxeles son incendios o que un sensor es mejor que otro. La solución debe permitir el análisis y, al mismo tiempo, hacer visibles las diferencias.
+
+\subsection{Diferencias entre los datos MODIS y VIIRS}
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}L{3.4cm}L{5.5cm}L{5.9cm}@{}}
+\toprule
+\textbf{Aspecto} & \textbf{MODIS} & \textbf{VIIRS} \\
+\midrule
+Plataforma & Terra y Aqua & NOAA-20 (Suomi NPP y NOAA-21 en otros productos) \\
+Resolución espacial & $\sim 1$ km en el píxel de fuego & $375$ m en la banda I-4 (nominal) \\
+Productos usados & \texttt{MODIS\_\allowbreak{}SP}, \texttt{MODIS\_\allowbreak{}NRT} & \texttt{VIIRS\_\allowbreak{}NOAA20\_\allowbreak{}SP}, \texttt{VIIRS\_\allowbreak{}NOAA20\_\allowbreak{}NRT} \\
+Confianza & Score numérico 0--100; categorías baja, nominal, alta & Categorías \texttt{l}, \texttt{n}, \texttt{h}; sin score numérico \\
+Horario típico & Media mañana y primera tarde & Primera tarde; también pasadas nocturnas \\
+Fortaleza & Serie histórica larga, cobertura global & Mayor detalle espacial y sensibilidad a fuegos pequeños \\
+Limitación & Píxel grande; subestima fuegos pequeños & Más falsos positivos potenciales; confianza categórica \\
+Efecto en conteos & Menos píxeles por fuente de calor & Más píxeles por la misma fuente \\
+\bottomrule
+\end{tabularx}
+\caption{Diferencias relevantes entre MODIS y VIIRS para la armonización.}
+\label{tab:diferencias}
+\end{table}
+
+La diferencia de resolución no es un detalle menor. Un píxel MODIS de $\sim 1$ km cubre aproximadamente $1$ km$^2$; un píxel VIIRS de $375$ m cubre aproximadamente $0{,}14$ km$^2$. La relación de áreas es cercana a $7$, aunque la relación de conteos observada en la ventana por defecto es $5{,}59$. Esa diferencia entre ambas relaciones es una advertencia: los conteos dependen de la sensibilidad, del algoritmo, de la fragmentación del fuego y de la geometría de observación, no solo del área del píxel.
+
+\subsection{Problemática de integración de datos}
+Los principales desafíos de integración identificados fueron:
+\begin{itemize}
+  \item \textbf{Esquemas distintos}: nombres de columnas, tipos y campos disponibles no coinciden entre productos.
+  \item \textbf{Confianza no equivalente}: MODIS usa un score 0--100; VIIRS usa letras. Convertir VIIRS a un número inventado introduciría una falsa precisión.
+  \item \textbf{Zonas horarias}: la fecha UTC no coincide con la fecha local; Galápagos usa UTC-6 y el continente UTC-5.
+  \item \textbf{Productos SP y NRT}: pueden diferir en versión y procesamiento; es necesario conservar el producto de origen.
+  \item \textbf{Duplicados}: un mismo píxel puede aparecer en descargas solapadas; se deduplica por una huella determinista.
+  \item \textbf{Geometría}: la asignación de provincia y región requiere contención espacial y un tratamiento explícito de puntos fuera del país.
+  \item \textbf{Falsos positivos}: mecheros, actividad industrial, suelos recalentados y volcanes pueden producir señales térmicas.
+  \item \textbf{Cobertura}: nubes, humo y ángulo de observación pueden impedir la detección; la ausencia de datos no es ausencia de fuego.
+\end{itemize}
+
+\subsection{Usuarios beneficiarios}
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}L{4.0cm}L{7.2cm}L{3.6cm}@{}}
+\toprule
+\textbf{Usuario} & \textbf{Necesidad principal} & \textbf{Uso típico} \\
+\midrule
+Ciudadanía & Entender si hay actividad térmica cerca y cómo actuar & Dashboard, mapa y avisos de prevención \\
+Analistas y técnicos & Comparar sensores, revisar confianza y exportar datos & Panel analítico, comparador y CSV \\
+Investigadores & Reproducir cifras y analizar patrones & API, manifiesto y scripts \\
+Gestores territoriales & Priorizar provincias, cantones y áreas protegidas & Mapa, riesgo y alertas SNAP \\
+Periodistas y docentes & Explicar patrones con evidencia trazable & Dashboard, calendario y metodología \\
+Estudiantes & Aprender sobre teledetección y límites & Página de metodología y anexos \\
+\bottomrule
+\end{tabularx}
+\caption{Usuarios beneficiarios y necesidades.}
+\label{tab:usuarios}
+\end{table}
+
+\subsection{Pregunta o problema de investigación}
+La pregunta central del proyecto es:
+
+\begin{quote}
+\emph{¿Cómo armonizar registros de focos de calor MODIS y VIIRS en una aplicación web que permita estudiar patrones y periodos críticos en Ecuador, sin ocultar las diferencias entre sensores ni sugerir que una detección es un incendio confirmado o una medida de superficie quemada?}
+\end{quote}
+
+De ella se derivan preguntas específicas: ¿qué esquema canónico permite conservar la información original y facilitar el análisis?, ¿cómo se comparan los sensores sin mezclar resoluciones?, ¿qué patrones temporales y territoriales emergen?, ¿qué tan bien se puede estimar la probabilidad de una detección futura?, y ¿qué límites deben declararse para que los resultados no se malinterpreten?
+
+% =====================================================================
+% 4. OBJETIVOS
+% =====================================================================
+\section{Objetivos}
+
+\subsection{Objetivo general}
+Diseñar e implementar una plataforma web reproducible que armonice las detecciones de focos de calor MODIS y VIIRS de NASA FIRMS para Ecuador, permita explorar patrones espaciales y temporales, genere análisis estadísticos y predictive trazables, y declare de forma explícita los límites de cobertura y de interpretación de los datos.
+
+\subsection{Objetivos específicos}
+\begin{enumerate}
+  \item \textbf{Obtención de datos}: ingestar los productos MODIS y VIIRS de NASA FIRMS para Ecuador, en el periodo 2022--2026, con manejo de cuota, reintentos, trazabilidad y fallo estricto ante errores.
+  \item \textbf{Análisis de MODIS y VIIRS}: caracterizar ambos sensores en resolución, confianza, cobertura, FRP, distribución territorial y comportamiento temporal, sin asumir equivalencia entre conteos.
+  \item \textbf{Armonización}: construir un esquema canónico, normalizar tiempo y territorio, conservar la confianza original y documentar las transformaciones y limitaciones.
+  \item \textbf{Desarrollo de la plataforma}: implementar una API REST y una interfaz web con dashboard, mapa, calendario, comparador y metodología, con filtros sincronizados y exportación.
+  \item \textbf{Validación de resultados}: verificar la integridad del dataset, probar los módulos con una suite automatizada, evaluar el modelo con particiones temporales y comparar los resultados con los objetivos planteados.
+\end{enumerate}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}L{0.7cm}L{5.1cm}L{5.6cm}L{3.3cm}@{}}
+\toprule
+\textbf{N.º} & \textbf{Objetivo} & \textbf{Evidencia de cumplimiento} & \textbf{Estado} \\
+\midrule
+1 & Ingesta y trazabilidad & \Ntotal{} registros, manifiesto con hash, 4 productos, 0 duplicados & Cumplido \\
+2 & Análisis de sensores & Comparador, tablas por sensor, confianza y FRP & Cumplido \\
+3 & Armonización & Esquema canónico, hora local, provincia/región, confianza normalizada & Cumplido con límites \\
+4 & Plataforma & API v1, 5 vistas, mapa multicapa, exportación CSV & Cumplido \\
+5 & Validación & 38 pruebas, métricas de prueba, baselines, revisión de integridad & Parcial: falta validación de campo \\
+\bottomrule
+\end{tabularx}
+\caption{Objetivos específicos, evidencia y estado.}
+\label{tab:objetivos}
+\end{table}
+
+% =====================================================================
+% 5. MARCO TEÓRICO Y CIENTÍFICO
+% =====================================================================
+\section{Marco teórico y científico}
+
+\subsection{Teledetección satelital}
+La teledetección mide la radiación electromagnética que un sensor recibe desde la superficie terrestre. En el infrarrojo medio y térmico, un fuego activo produce un aumento local de radiancia respecto al entorno. Los algoritmos de detección comparan el píxel candidato con sus vecinos, aplican umbrales y, en algunos productos, estiman la potencia radiativa del fuego (FRP). La señal depende del tamaño del fuego, su temperatura, la fracción del píxel cubierta, la atmósfera y la geometría de observación.
+
+Un sensor polar orbita la Tierra a una altitud y hora local relativamente estables. MODIS vuela en Terra y Aqua; VIIRS en NOAA-20. Cada pasada ofrece una “fotografía” instantánea. Por eso un fuego breve puede ocurrir entre dos pasadas y no ser detectado. La cobertura no es continua ni uniforme.
+
+\subsection{Detección de anomalías térmicas}
+Los productos de fuego activo aplican pruebas contextuales: comparan el brillo del píxel en el infrarrojo medio con el de píxeles vecinos y con umbrales absolutos. Si la diferencia es suficientemente alta, el píxel se marca como candidato. Luego se aplican filtros para reducir falsos positivos (agua, nubes, superficies brillantes, bordes de nube). La confianza resume la probabilidad relativa de que el píxel sea un fuego, pero no es una probabilidad calibrada de incendio.
+
+El FRP se expresa en megavatios (MW) y se relaciona con la energía radiativa liberada. Es una variable útil para comparar intensidad entre detecciones, pero no mide directamente área quemada ni severidad ecológica. Un FRP alto puede corresponder a un fuego intenso o a una superficie muy caliente; un FRP bajo puede ser un fuego pequeño o una detección marginal.
+
+\subsection{Sensor MODIS}
+MODIS (Moderate Resolution Imaging Spectroradiometer) vuela en Terra (desde 1999) y Aqua (desde 2002). El producto de fuego activo Collection 6.1 tiene una resolución nominal de $1$ km y se distribuye en productos estándar (SP) y de tiempo casi real (NRT). La confianza se expresa en una escala de 0 a 100; en FuegoClaro se conserva el score y se deriva una categoría: baja ($<30$), nominal ($30$--$79$) y alta ($\ge 80$).
+
+MODIS ofrece una serie histórica larga y una cobertura global consolidada. Su limitación principal es el tamaño del píxel: un fuego pequeño puede ocupar una fracción mínima del píxel y no superar los umbrales. También puede saturarse en fuegos muy intensos y verse afectado por nubes, humo y superficies brillantes.
+
+\subsection{Sensor VIIRS}
+VIIRS (Visible Infrared Imaging Radiometer Suite) vuela en la serie Suomi NPP, NOAA-20 y NOAA-21. El producto de fuego activo de $375$ m utiliza la banda I-4 y ofrece mayor detalle espacial que MODIS. La confianza se publica como \texttt{l} (low), \texttt{n} (nominal) y \texttt{h} (high); FuegoClaro la normaliza a baja, nominal y alta, sin inventar un score numérico.
+
+La mayor resolución permite detectar fuegos más pequeños y delimitar mejor su posición, pero también puede producir más detecciones por una misma fuente de calor y más falsos positivos en condiciones difíciles. La disponibilidad de productos SP y NRT varía; por eso se conserva el producto de origen.
+
+\subsection{Diferencias entre MODIS y VIIRS}
+La Tabla~\ref{tab:diferencias} resume las diferencias. Para la comparación se usan el mismo periodo, territorio y filtros. Aun así, la comparación es descriptiva: la razón VIIRS/MODIS no es una razón de área quemada ni de gravedad. Una diferencia de conteos puede reflejar resolución, sensibilidad, algoritmo, horario, nubosidad o fragmentación del fuego.
+
+\subsection{Resolución espacial y temporal}
+La resolución espacial es el tamaño del píxel en el suelo. La resolución temporal es la frecuencia con la que el sensor observa un lugar. MODIS y VIIRS tienen resoluciones espaciales y temporales distintas; además, la órbita, el ancho de barrido y la superposición de pasadas hacen que la cobertura efectiva varíe. En el dataset, VIIRS tiene 341 días activos en la ventana por defecto frente a 262 de MODIS; esa diferencia de cobertura debe considerarse antes de comparar totales.
+
+La resolución temporal tampoco es un reloj perfecto: un día con nubes puede tener cero detecciones aunque haya fuego. El calendario y las series deben leerse como “detecciones observadas”, no como “fuegos ocurridos”.
+
+\subsection{Limitaciones de los sensores}
+\begin{itemize}
+  \item \textbf{Nubosidad y humo}: pueden ocultar la superficie y reducir detecciones.
+  \item \textbf{Fuegos pequeños o de baja intensidad}: pueden no superar los umbrales.
+  \item \textbf{Saturación}: fuegos muy intensos pueden saturar el sensor.
+  \item \textbf{Geometría de observación}: el ángulo cenital y el terreno afectan la señal.
+  \item \textbf{Falsos positivos}: mecheros, industria, suelos recalentados y volcanes.
+  \item \textbf{Confianza no calibrada}: la categoría no es una probabilidad de incendio.
+  \item \textbf{Cobertura parcial}: no hay observación continua ni cobertura garantizada.
+\end{itemize}
+
+\subsection{Armonización de datos satelitales}
+Armonizar no significa homogeneizar artificialmente. En este proyecto, armonizar significa:
+\begin{enumerate}
+  \item llevar ambos sensores a un esquema de campos comunes;
+  \item conservar los valores originales y la procedencia;
+  \item normalizar la confianza sin inventar equivalencias numéricas;
+  \item asignar tiempo local y territorio con reglas explícitas;
+  \item permitir comparaciones con el mismo periodo y filtros;
+  \item declarar las diferencias que no se pueden eliminar.
+\end{enumerate}
+
+La armonización es, por tanto, una capa de contexto y traducción, no una fusión física de píxeles. Esa decisión evita dos errores frecuentes: sumar conteos de sensores distintos como si fueran la misma unidad y construir un “índice de incendio” sin validación.
+
+\subsection{Aplicaciones en el monitoreo de incendios}
+Los focos de calor se usan para priorizar la vigilancia, detectar episodios atípicos, apoyar la comunicación de riesgo, evaluar la estacionalidad y alimentar modelos de probabilidad. En FuegoClaro se aplican a:
+\begin{itemize}
+  \item describir la actividad térmica por provincia, región y mes;
+  \item comparar MODIS y VIIRS sin confundir conteos con área;
+  \item detectar anomalías respecto a la climatología de años anteriores;
+  \item agrupar detecciones en eventos espaciotemporales;
+  \item cruzar eventos y riesgo con áreas protegidas del SNAP;
+  \item estimar la probabilidad de una detección futura por celda y horizonte.
+\end{itemize}
+
+% =====================================================================
+% 6. FUENTES DE DATOS NASA
+% =====================================================================
+\section{Fuentes de datos NASA}
+
+\subsection{Plataformas oficiales utilizadas}
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}L{3.8cm}L{5.0cm}L{6.2cm}@{}}
+\toprule
+\textbf{Plataforma} & \textbf{Proveedor} & \textbf{Uso en FuegoClaro} \\
+\midrule
+NASA FIRMS & NASA Earth Science Data and Information System & Detecciones de focos activos MODIS y VIIRS vía API \emph{Area}. \\
+NASA Earthdata & NASA & Autenticación para AppEEARS y acceso a productos auxiliares. \\
+NASA AppEEARS & NASA & Extracción de NDVI MOD13Q1 para el dataset de riesgo. \\
+NASA SRTM / DEM & NASA / USGS & Elevación, pendiente y rugosidad del terreno. \\
+Natural Earth & Natural Earth & Límites provinciales de referencia 1:10m. \\
+SNAP & MAATE, Ecuador & Áreas protegidas para el cruce de alertas ambientales. \\
+Open-Meteo & Open-Meteo & Variables meteorológicas históricas para el modelo de riesgo. \\
+\bottomrule
+\end{tabularx}
+\caption{Plataformas y fuentes utilizadas.}
+\label{tab:plataformas}
+\end{table}
+
+NASA FIRMS es la fuente principal. Su API \emph{Area} permite solicitar detectaciones por producto, \emph{bounding box} y rango de fechas. La clave de acceso (\texttt{MAP\_\allowbreak{}KEY}) se mantiene en el backend y nunca se envía al navegador. El proyecto no redistribuye la clave ni la incluye en el código versionado.
+
+\subsection{Datasets MODIS utilizados}
+Se utilizaron dos productos MODIS Collection 6.1:
+\begin{itemize}
+  \item \texttt{MODIS\_\allowbreak{}SP}: producto de procesamiento estándar, priorizado para el histórico. Cubre desde 2022-01-01 hasta 2026-08-31 en la descarga realizada.
+  \item \texttt{MODIS\_\allowbreak{}NRT}: producto de tiempo casi real, usado para el tramo reciente (2026-09-01 a 2026-11-12).
+\end{itemize}
+La etiqueta de sensor es \texttt{MODIS}; las plataformas presentes en el dataset son Terra y Aqua. La resolución nominal del píxel de fuego es $\sim 1$ km y la confianza se conserva como score 0--100 y como categoría normalizada.
+
+\subsection{Datasets VIIRS utilizados}
+Se utilizaron dos productos VIIRS de $375$ m sobre NOAA-20:
+\begin{itemize}
+  \item \texttt{VIIRS\_\allowbreak{}NOAA20\_\allowbreak{}SP}: producto estándar, disponible hasta 2026-07-31 en la descarga.
+  \item \texttt{VIIRS\_\allowbreak{}NOAA20\_\allowbreak{}NRT}: producto de tiempo casi real, usado desde 2026-08-01 hasta 2026-11-12.
+\end{itemize}
+La confianza original es categórica (\texttt{l}, \texttt{n}, \texttt{h}) y se normaliza a baja, nominal y alta. No se genera un score numérico para VIIRS.
+
+\subsection{Variables y atributos de los datos}
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}L{4.2cm}L{10.8cm}@{}}
+\toprule
+\textbf{Campo canónico} & \textbf{Descripción} \\
+\midrule
+\texttt{id} & Hash determinista de producto, satélite, fecha, hora y coordenadas. \\
+\texttt{source\_\allowbreak{}product} & Producto FIRMS de origen (\texttt{MODIS\_\allowbreak{}SP}, \texttt{MODIS\_\allowbreak{}NRT}, \texttt{VIIRS\_\allowbreak{}NOAA20\_\allowbreak{}SP}, \texttt{VIIRS\_\allowbreak{}NOAA20\_\allowbreak{}NRT}). \\
+\texttt{sensor} & \texttt{MODIS} o \texttt{VIIRS}. \\
+\texttt{satellite}, \texttt{instrument} & Plataforma e instrumento normalizados. \\
+\texttt{latitude}, \texttt{longitude} & Centro del píxel en WGS84. \\
+\texttt{acq\_\allowbreak{}date}, \texttt{acq\_\allowbreak{}time} & Fecha y hora UTC originales. \\
+\texttt{acquired\_\allowbreak{}at\_\allowbreak{}utc} & Marca temporal UTC combinada. \\
+\texttt{acq\_\allowbreak{}date\_\allowbreak{}local}, \texttt{acq\_\allowbreak{}time\_\allowbreak{}local} & Fecha y hora local (UTC-5 continental, UTC-6 Galápagos). \\
+\texttt{daynight} & \texttt{D} o \texttt{N}. \\
+\texttt{confidence\_\allowbreak{}raw} & Valor original de confianza. \\
+\texttt{confidence\_\allowbreak{}level} & \texttt{low}, \texttt{nominal}, \texttt{high} o \texttt{unknown}. \\
+\texttt{confidence\_\allowbreak{}score} & Score numérico solo para MODIS; nulo para VIIRS. \\
+\texttt{frp} & Fire Radiative Power en MW, si está disponible. \\
+\texttt{brightness}, \texttt{bright\_\allowbreak{}t31}, \texttt{bright\_\allowbreak{}ti5} & Brillos y temperaturas de brillo del canal correspondiente. \\
+\texttt{scan}, \texttt{track} & Tamaño del píxel en km, cuando existe. \\
+\texttt{version}, \texttt{type} & Versión del producto y tipo de detección originales. \\
+\texttt{province}, \texttt{province\_\allowbreak{}id} & Provincia asignada por contención geométrica. \\
+\texttt{canton}, \texttt{canton\_\allowbreak{}id} & Cantón y código DPA, cuando la capa está disponible. \\
+\texttt{region}, \texttt{region\_\allowbreak{}id} & Costa, Sierra, Amazonía o Galápagos. \\
+\texttt{provenance\_\allowbreak{}id} & Identificador de la ejecución de ingesta. \\
+\bottomrule
+\end{tabularx}
+\caption{Campos principales del esquema canónico.}
+\label{tab:campos}
+\end{table}
+
+\subsection{Cobertura geográfica y temporal}
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}L{4.3cm}R{2.7cm}R{2.7cm}L{4.7cm}@{}}
+\toprule
+\textbf{Producto} & \textbf{Descargados} & \textbf{Publicados} & \textbf{Periodo solicitado} \\
+\midrule
+\texttt{MODIS\_\allowbreak{}SP} & 30\,510 & 19\,914 & 2022-01-01 a 2026-08-31 \\
+\texttt{MODIS\_\allowbreak{}NRT} & 656 & 468 & 2026-09-01 a 2026-11-12 \\
+\texttt{VIIRS\_\allowbreak{}NOAA20\_\allowbreak{}SP} & 140\,977 & 92\,676 & 2022-01-01 a 2026-07-31 \\
+\texttt{VIIRS\_\allowbreak{}NOAA20\_\allowbreak{}NRT} & 5\,978 & 3\,671 & 2026-08-01 a 2026-11-12 \\
+\midrule
+\textbf{Total} & \textbf{178\,121} & \textbf{116\,729} & 2022-01-01 a 2026-11-12 \\
+\bottomrule
+\end{tabularx}
+\caption{Registros descargados y publicados por producto. La diferencia corresponde a puntos fuera de las provincias de Ecuador.}
+\label{tab:productos}
+\end{table}
+
+El \emph{bounding box} de consulta es $(-92{,}5,\,-5{,}5,\,-74{,}5,\,2{,}0)$. De los 178\,121 registros descargados, 61\,392 quedaron fuera de las geometrías provinciales y fueron excluidos; no se imputaron coordenadas ni fechas. El dataset final tiene \Ntotal{} registros, 24 provincias y 4 regiones naturales. El periodo publicado va del 2022-01-01 al \fechaCorte.
+
+\subsection{Métodos de adquisición de datos}
+La ingesta se implementó en \texttt{scripts/ingest\_\allowbreak{}firms.py} y \texttt{backend/app/services/firms\_\allowbreak{}client.py}. El flujo es:
+\begin{enumerate}
+  \item leer la clave \texttt{FIRMS\_\allowbreak{}MAP\_\allowbreak{}KEY} desde el entorno del backend;
+  \item dividir el periodo en bloques de cinco días;
+  \item solicitar cada producto y cada bloque con pausas y reintentos;
+  \item validar la respuesta y fallar de forma estricta ante cuota, clave inválida o error;
+  \item normalizar, validar, deduplicar y asignar territorio;
+  \item escribir \texttt{detections.csv}, \texttt{manifest.json}, un manifiesto histórico y la muestra offline;
+  \item calcular el hash SHA-256 del archivo publicado.
+\end{enumerate}
+
+\begin{aviso}[Fallo estricto]
+Si FIRMS falla o la cuota se agota, la ingesta se detiene y no reemplaza el dataset anterior. Esta decisión evita publicar un archivo parcial que parezca completo. El manifiesto conserva la versión, la fecha de generación, las fuentes, los conteos, las transformaciones y las limitaciones.
+\end{aviso}
+
+\subsection{Licencias y condiciones de utilización}
+Los datos de NASA FIRMS son datos abiertos y se distribuyen con atribución. FuegoClaro cita la fuente en la interfaz, en la API y en este informe. Los límites administrativos de Natural Earth son de uso libre con atribución. Las áreas protegidas del SNAP se usan como contexto ambiental y no como delimitación legal. Los mapas base de Esri y OpenStreetMap se usan con sus respectivas atribuciones. El código de FuegoClaro se publica bajo licencia MIT.
+
+El proyecto no es un producto oficial de NASA ni cuenta con su patrocinio. Las decisiones de interpretación son responsabilidad del equipo.
+
+\subsection{Referencias oficiales de NASA}
+Las referencias técnicas principales son el sitio de NASA FIRMS, la documentación del producto MODIS Collection 6.1, la documentación del producto VIIRS 375 m y el portal de NASA Space Apps Challenge. La lista completa se encuentra en la Sección~\ref{sec:referencias}.
+
+% =====================================================================
+% 7. METODOLOGÍA DE ARMONIZACIÓN
+% =====================================================================
+\section{Metodología de armonización}
+
+\subsection{Descripción de la metodología}
+La metodología se organiza en seis etapas: adquisición, limpieza, normalización, armonización espacial y temporal, comparación y generación de productos. Cada etapa deja un rastro verificable: archivo de origen, transformación, conteo de descartes y limitación asociada. La Figura~\ref{fig:pipeline} resume el flujo.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=0.35cm,>=Latex]
+\node[cajanasa,text width=2.45cm] (a) {Adquisición\\FIRMS};
+\node[caja,text width=2.45cm,right=of a] (b) {Limpieza y\\validación};
+\node[caja,text width=2.45cm,right=of b] (c) {Normalización\\canónica};
+\node[caja,text width=2.45cm,right=of c] (d) {Territorio y\\tiempo local};
+\node[cajaember,text width=2.45cm,right=of d] (e) {Dataset\\armonizado};
+\draw[flecha] (a) -- (b);
+\draw[flecha] (b) -- (c);
+\draw[flecha] (c) -- (d);
+\draw[flecha] (d) -- (e);
+\node[caja,text width=2.9cm,below=0.75cm of c] (f) {Comparación y\\agregaciones};
+\node[caja,text width=2.9cm,below=0.75cm of d] (g) {Eventos, anomalías\\y riesgo};
+\draw[flecha] (e.south) |- (g.east);
+\draw[flecha] (f) -- (g);
+\draw[flecha] (b.south) |- (f.west);
+\end{tikzpicture}
+\caption{Flujo simplificado de armonización. El detalle de cada etapa se describe en las subsecciones siguientes y en el Anexo B.}
+\label{fig:pipeline}
+\end{figure}
+
+\subsection{Adquisición de datos}
+La adquisición se hace por producto y por bloques de cinco días. Se prioriza el producto estándar (\emph{SP}) y se usa el de tiempo casi real (\emph{NRT}) para el tramo reciente. La descarga conserva los CSV crudos en \texttt{data/raw/} y registra un manifiesto por ejecución en \texttt{data/manifests/}. El proceso no ejecuta dos ingestas en paralelo y respeta las pausas para no exceder la cuota.
+
+\subsection{Limpieza y preprocesamiento}
+Las reglas de limpieza son explícitas:
+\begin{itemize}
+  \item coordenadas faltantes, inválidas, fuera de rango o en $(0,0)$: se descartan y se cuentan;
+  \item fechas u horas inválidas: se descartan y se cuentan;
+  \item puntos fuera de las provincias de Ecuador: se excluyen y se cuentan;
+  \item duplicados por \texttt{id}: se eliminan; el manifiesto reporta cero duplicados en la versión publicada;
+  \item no se imputan coordenadas, fechas ni valores físicos.
+\end{itemize}
+El manifiesto de la versión publicada reporta 178\,121 registros descargados, 61\,392 excluidos por estar fuera de Ecuador, 116\,729 registros válidos y cero descartes por campos faltantes, coordenadas inválidas, fechas inválidas o duplicados.
+
+\subsection{Normalización de atributos}
+La normalización lleva cada producto a un esquema único sin borrar la información original. Se conservan \texttt{confidence\_\allowbreak{}raw}, \texttt{confidence\_\allowbreak{}score} (solo MODIS), \texttt{frp}, \texttt{brightness}, \texttt{bright\_\allowbreak{}t31}, \texttt{bright\_\allowbreak{}ti5}, \texttt{scan}, \texttt{track}, \texttt{version} y \texttt{type}. La confianza se normaliza así:
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}L{3.1cm}L{4.3cm}L{4.0cm}L{3.4cm}@{}}
+\toprule
+\textbf{Sensor} & \textbf{Valor original} & \textbf{Normalización} & \textbf{Categoría} \\
+\midrule
+MODIS & Score 0--100 & Se conserva el score & baja $<30$ \\
+MODIS & Score 0--100 & Se conserva el score & nominal $30$--$79$ \\
+MODIS & Score 0--100 & Se conserva el score & alta $\ge 80$ \\
+VIIRS & \texttt{l} & Sin score numérico & baja \\
+VIIRS & \texttt{n} & Sin score numérico & nominal \\
+VIIRS & \texttt{h} & Sin score numérico & alta \\
+\bottomrule
+\end{tabularx}
+\caption{Normalización de confianza sin falsa equivalencia.}
+\label{tab:confianza}
+\end{table}
+
+\subsection{Armonización espacial}
+La armonización espacial no remuestrea los píxeles a una cuadrícula común para los conteos. Se asignan provincia, región y cantón por contención geométrica con capas oficiales o de referencia. Para el análisis de riesgo se usa una cuadrícula separada de $0{,}1^\circ$ ($\sim 11$ km), pero esa cuadrícula es una unidad de modelado, no una unidad de conteo de detecciones.
+
+Esta decisión evita un error frecuente: agregar píxeles de $375$ m y de $1$ km a una misma celda y presentar el total como si fuera comparable. La cuadrícula de riesgo se usa para estimar probabilidad; los conteos se mantienen por registro y por territorio administrativo.
+
+\subsection{Armonización temporal}
+La fecha y hora originales están en UTC. FuegoClaro calcula la hora local con UTC-5 para el continente y UTC-6 para Galápagos, y usa la fecha local para el calendario, las series diarias y los eventos. También conserva la marca UTC para auditoría.
+
+No se interpola tiempo ni se rellenan días sin observación. Un día sin detecciones se muestra como un día sin detecciones, no como un día sin fuego. Los productos SP y NRT se etiquetan por registro; si un periodo mezcla ambos, la interfaz lo advierte.
+
+\subsection{Comparación de detecciones MODIS y VIIRS}
+La comparación se hace con el mismo periodo, región, provincia o cantón, sensor y filtros de confianza. Se reportan conteos, participación, días activos, cobertura temporal, FRP y confianza. La razón se calcula como:
+\[
+R_{V/M}=\frac{N_{\text{VIIRS}}}{N_{\text{MODIS}}}.
+\]
+En la ventana por defecto, $R_{V/M}=14\,898/2\,664=5{,}59$. Esa razón describe conteos de píxeles, no área quemada. La interfaz muestra una advertencia permanente y la página de metodología explica por qué no debe interpretarse como superficie.
+
+\subsection{Tratamiento de diferencias y limitaciones}
+Las diferencias que no se pueden eliminar se documentan:
+\begin{itemize}
+  \item resolución espacial y área del píxel;
+  \item sensibilidad y algoritmo de detección;
+  \item horario de pasada y cobertura;
+  \item confianza nativa distinta;
+  \item productos SP y NRT;
+  \item falsos positivos por industria, mecheros y volcanes;
+  \item nubosidad, humo y geometría de observación.
+\end{itemize}
+No se construye un “índice de incendio” único ni se asigna una gravedad inventada a partir de conteos. La severidad de los eventos se basa en reglas explícitas de FRP y detección nocturna, y se presenta como una agrupación exploratoria.
+
+\subsection{Validación del procedimiento}
+La validación interna incluye:
+\begin{enumerate}
+  \item conciliación de conteos entre el manifiesto y el CSV;
+  \item verificación de unicidad de \texttt{id} y de la huella determinista;
+  \item comprobación de coordenadas dentro del \emph{bbox} y de provincias válidas;
+  \item comprobación de fechas y horas locales;
+  \item pruebas de normalización, validación, agregación y anomalías;
+  \item pruebas de los servicios de eventos, riesgo y alertas;
+  \item pruebas del dataset ML: unicidad celda-día, panel completo y etiquetas futuras;
+  \item pruebas de inferencia puntual.
+\end{enumerate}
+El resultado es 38 pruebas aprobadas en Docker. La validación externa contra incendios confirmados o área quemada no forma parte de esta versión y se declara como limitación.
+
+\subsection{Generación de datos armonizados}
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}L{3.4cm}L{5.2cm}L{6.2cm}@{}}
+\toprule
+\textbf{Producto} & \textbf{Archivo o endpoint} & \textbf{Uso} \\
+\midrule
+Detecciones canónicas & \texttt{data/processed/detections.csv} & Fuente de la API y de las agregaciones. \\
+Manifiesto & \texttt{data/processed/manifest.json} & Procedencia, hashes, transformaciones y límites. \\
+Muestra offline & \texttt{data/samples/} & Demostración sin datos reales completos. \\
+Eventos & \texttt{/api/v1/fire-events} & Agrupaciones ST-DBSCAN y severidad. \\
+Anomalías & \texttt{/api/v1/anomalies} & z-score, p-valor y FDR. \\
+Riesgo & \texttt{susceptibility.json} y \texttt{/api/v1/susceptibility} & Celdas y bandas de probabilidad. \\
+Áreas protegidas & \texttt{/api/v1/protected-areas} & Contexto SNAP para alertas. \\
+Alertas & \texttt{/api/v1/environmental-alerts} & Cruce de riesgo/eventos con SNAP. \\
+Dataset ML & \texttt{data/processed/ml/*.parquet} & Panel celda-día para entrenamiento. \\
+Modelo & \texttt{risk\_\allowbreak{}model.joblib} & Inferencia puntual y por lote. \\
+\bottomrule
+\end{tabularx}
+\caption{Productos generados por la cadena de armonización.}
+\label{tab:productosarm}
+\end{table}
+
+% =====================================================================
+% 8. ANÁLISIS DE DATOS
+% =====================================================================
+\section{Análisis de datos}
+
+\subsection{Análisis exploratorio}
+El dataset completo contiene \Ntotal{} detecciones: \Nmodis{} MODIS (17,46\,\%) y \Nviirs{} VIIRS (82,54\,\%). La confianza normalizada es nominal en 99\,805 registros (85,50\,\%), alta en 10\,302 (8,82\,\%) y baja en 6\,622 (5,67\,\%). La mayoría de las detecciones son diurnas (82\,186; 70,41\,\%), con 34\,543 nocturnas (29,59\,\%).
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{Año} & \textbf{MODIS} & \textbf{VIIRS} & \textbf{Total} & \textbf{Participación} \\
+\midrule
+2022 & 7\,235 & 33\,655 & 40\,890 & 35,03\,\% \\
+2023 & 2\,390 & 10\,682 & 13\,072 & 11,20\,\% \\
+2024 & 6\,716 & 31\,690 & 38\,406 & 32,90\,\% \\
+2025 & 2\,649 & 14\,003 & 16\,652 & 14,27\,\% \\
+2026 & 1\,392 & 6\,317 & 7\,709 & 6,60\,\% \\
+\midrule
+\textbf{Total} & \textbf{20\,382} & \textbf{96\,347} & \textbf{116\,729} & \textbf{100\,\%} \\
+\bottomrule
+\end{tabular}
+\caption{Detecciones por año y sensor en el dataset completo. 2026 llega hasta el 12 de noviembre.}
+\label{tab:anio}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\textbf{Región} & \textbf{MODIS} & \textbf{VIIRS} & \textbf{Total} \\
+\midrule
+Costa & 9\,317 & 43\,736 & 53\,053 \\
+Sierra & 4\,473 & 20\,010 & 24\,483 \\
+Amazonía & 3\,519 & 16\,143 & 19\,662 \\
+Galápagos & 3\,073 & 16\,458 & 19\,531 \\
+\midrule
+\textbf{Total} & \textbf{20\,382} & \textbf{96\,347} & \textbf{116\,729} \\
+\bottomrule
+\end{tabular}
+\caption{Detecciones por región natural y sensor en el dataset completo.}
+\label{tab:region}
+\end{table}
+
+\subsection{Distribución espacial de focos de calor}
+En el dataset completo, las provincias con más registros son Galápagos (19\,531), Guayas (17\,760), Manabí (17\,755), Los Ríos (10\,347) y Loja (9\,856). Sin embargo, el caso de Galápagos exige una advertencia: su actividad volcánica puede producir anomalías térmicas que no son incendios. Por eso no debe interpretarse el primer lugar de Galápagos como “la provincia con más incendios”.
+
+En la ventana por defecto (2025-11-13 a 2026-11-12), la Costa concentra 9\,257 detecciones (52,71\,\%), la Sierra 5\,584 (31,80\,\%), la Amazonía 2\,712 (15,44\,\%) y Galápagos 9 (0,05\,\%). Las provincias con más detecciones son Manabí (3\,312; 18,86\,\%), Guayas (2\,927; 16,67\,\%), Loja (1\,894; 10,78\,\%), Los Ríos (1\,611; 9,17\,\%) y Sucumbíos (934; 5,32\,\%).
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}lrl@{}}
+\toprule
+\textbf{Provincia} & \textbf{Detecciones} & \textbf{Participación} \\
+\midrule
+Manabí & 3\,312 & 18,86\,\% \\
+Guayas & 2\,927 & 16,67\,\% \\
+Loja & 1\,894 & 10,78\,\% \\
+Los Ríos & 1\,611 & 9,17\,\% \\
+Sucumbíos & 934 & 5,32\,\% \\
+Imbabura & 866 & 4,93\,\% \\
+Morona Santiago & 804 & 4,58\,\% \\
+Esmeraldas & 645 & 3,67\,\% \\
+Orellana & 572 & 3,26\,\% \\
+Chimborazo & 533 & 3,03\,\% \\
+\bottomrule
+\end{tabular}
+\caption{Provincias con más detecciones en la ventana por defecto.}
+\label{tab:provincias}
+\end{table}
+
+\subsection{Distribución temporal}
+La serie anual muestra años con distinta actividad: 2022 y 2024 concentran los totales más altos, mientras 2023 y 2025 tienen menos registros. Esa variación puede reflejar condiciones meteorológicas, cobertura satelital, cambios en el uso del suelo o una combinación de factores; el conteo por sí solo no permite atribuir causalidad.
+
+En el histórico completo, los meses con más detecciones son 2024-11 (11\,777), 2022-11 (9\,444), 2025-12 (8\,086), 2022-01 (8\,033) y 2022-12 (6\,617). En la ventana por defecto, diciembre de 2025 concentra 8\,086 detecciones y el día 2025-12-11 registra 1\,223. El calendario de 2026 muestra un aumento en agosto (1\,754) y septiembre (1\,698), seguido de una reducción en octubre (919) y noviembre (142 hasta el día 12).
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+\textbf{Mes de 2026} & \textbf{Detecciones} & \textbf{Intensidad relativa} \\
+\midrule
+Enero & 666 & 2 \\
+Febrero & 248 & 1 \\
+Marzo & 388 & 1 \\
+Abril & 477 & 2 \\
+Mayo & 447 & 2 \\
+Junio & 354 & 1 \\
+Julio & 616 & 2 \\
+Agosto & 1\,754 & 4 \\
+Septiembre & 1\,698 & 4 \\
+Octubre & 919 & 3 \\
+Noviembre & 142 & 1 \\
+Diciembre & 0 & 0 \\
+\bottomrule
+\end{tabular}
+\caption{Calendario mensual de 2026. Noviembre llega hasta el día 12 y diciembre no tiene datos porque el corte es el 12 de noviembre.}
+\label{tab:calendario2026}
+\end{table}
+
+\subsection{Comparación estadística entre sensores}
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}L{5.2cm}R{3.0cm}R{3.0cm}L{3.3cm}@{}}
+\toprule
+\textbf{Indicador} & \textbf{MODIS} & \textbf{VIIRS} & \textbf{Lectura} \\
+\midrule
+Detecciones & 2\,664 & 14\,898 & VIIRS 5,59 veces más \\
+Participación & 15,17\,\% & 84,83\,\% & Composición del total \\
+Días activos & 262 & 341 & Cobertura distinta \\
+Cobertura del periodo & 71,78\,\% & 93,42\,\% & No son equivalentes \\
+Media diaria & 7,30 & 40,82 & Conteo, no área \\
+Máximo diario & 230 & 993 & Pico de píxeles \\
+FRP total (MW) & 68\,068,77 & 119\,730,73 & Intensidad radiativa \\
+FRP medio (MW) & 25,55 & 8,04 & Escalas distintas \\
+Confianza nominal & 1\,937 & 13\,535 & Mayoría en ambos \\
+Confianza alta & 546 & 495 & No comparable directamente \\
+Confianza baja & 181 & 868 & Más frecuente en VIIRS \\
+\bottomrule
+\end{tabularx}
+\caption{Comparación MODIS/VIIRS en la ventana por defecto. Los conteos y el FRP no miden superficie quemada.}
+\label{tab:comparacion}
+\end{table}
+
+La diferencia de FRP medio es ilustrativa: MODIS tiene un FRP medio mayor (25,55 MW) que VIIRS (8,04 MW), aunque VIIRS tiene más detecciones. Esto es coherente con píxeles más grandes y con la mezcla de detecciones de distinta intensidad; no significa que MODIS detecte incendios más graves. La comparación correcta es por distribución, no por un único promedio.
+
+\subsection{Visualización de resultados}
+La interfaz ofrece cinco vistas principales:
+\begin{itemize}
+  \item \textbf{Dashboard}: KPIs, serie mensual, regiones, provincias, confianza y últimas observaciones.
+  \item \textbf{Mapa}: detecciones agrupadas visualmente, capas de riesgo, SNAP y alertas, con selector de horizonte y exportación.
+  \item \textbf{Calendario}: conteo diario, intensidad relativa y detalle por sensor.
+  \item \textbf{Comparador}: series y cobertura MODIS/VIIRS con el mismo periodo.
+  \item \textbf{Metodología}: fuentes, pipeline, confianza, límites y comandos.
+\end{itemize}
+Las capturas del Anexo~C documentan la interfaz. Las visualizaciones no sustituyen la descarga de datos; el CSV permite reproducir las cifras.
+
+\subsection{Modelos predictivos o probabilísticos}
+\subsubsection{Eventos espaciotemporales}
+Las detecciones se agrupan con ST-DBSCAN usando distancia espacial de 2 km, ventana temporal de 2 días y mínimo de un punto. El algoritmo forma grupos de detecciones cercanas en espacio y tiempo. A cada grupo se le calculan FRP total, FRP máximo, número de puntos, geometría (convex hull o \emph{bounding box}) y reglas de severidad:
+\begin{itemize}
+  \item \textbf{alerta roja}: FRP total $>100$ MW o al menos una detección nocturna;
+  \item \textbf{alerta media}: FRP entre 10 y 100 MW o grupo multipunto;
+  \item \textbf{quema menor}: bajo FRP diurno.
+\end{itemize}
+En la ventana por defecto se generaron \Neventos{} eventos: 1\,098 alertas rojas, 2\,548 alertas medias y 4\,576 quemas menores. Los eventos son agrupaciones de detecciones; no confirman incendios ni delimitan área quemada.
+
+\subsubsection{Anomalías estadísticas}
+La detección de anomalías compara el conteo diario de una región y sensor con la media de días comparables (misma fecha $\pm 7$ días en años anteriores). El estadístico es:
+\[
+z_{r,s}(t)=\frac{x_{r,s}(t)-\mu_{r,s}(t)}{\sigma_{r,s}(t)},
+\]
+donde $x$ es el conteo observado, $\mu$ la media histórica y $\sigma$ la desviación estándar. El p-valor bilateral se obtiene de la normal estándar y se ajusta con el procedimiento de Benjamini--Hochberg para controlar la tasa de falso descubrimiento. Se exigen al menos 3 observaciones, 10 días de línea base, $|z|\ge 2{,}5$ y $q\le 0{,}05$.
+
+En la ventana por defecto se evaluaron 2\,654 pruebas y se marcaron 73 anomalías altas (2,75\,\%), todas en Costa, Sierra o Amazonía. El máximo $|z|$ fue 35,28, correspondiente al 2026-04-24 en Costa para VIIRS: 32 detecciones frente a una media de 0,53. La interfaz lista hasta 40 resultados por respuesta; el resumen conserva el total de 73.
+
+\subsubsection{Modelo de riesgo}
+El modelo estima la probabilidad de que exista al menos una detección en una celda de $0{,}1^\circ$ y una ventana de $h$ días. Se entrenaron ocho modelos \texttt{HistGradientBoostingClassifier}, uno por horizonte $h=0,\ldots,7$, con calibración isotónica sobre validación y umbrales p50/p85/p95. La unidad es celda-día; la etiqueta es la presencia de una detección en la celda y el horizonte.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+\textbf{$h$} & \textbf{ROC-AUC} & \textbf{PR-AUC} & \textbf{Brier} & \textbf{Filas} & \textbf{Positivos} \\
+\midrule
+0 & 0,9128 & 0,1504 & 0,0056 & 652\,856 & 4\,023 \\
+1 & 0,8999 & 0,1770 & 0,0102 & 650\,790 & 7\,437 \\
+2 & 0,8946 & 0,2146 & 0,0141 & 648\,724 & 10\,542 \\
+3 & 0,8912 & 0,2514 & 0,0175 & 646\,658 & 13\,413 \\
+4 & 0,8886 & 0,2670 & 0,0209 & 644\,592 & 16\,102 \\
+5 & 0,8852 & 0,2863 & 0,0238 & 642\,526 & 18\,601 \\
+6 & 0,8843 & 0,3037 & 0,0266 & 640\,460 & 20\,984 \\
+7 & 0,8825 & 0,3177 & 0,0292 & 638\,394 & 23\,213 \\
+\bottomrule
+\end{tabular}
+\caption{Métricas de prueba del modelo de riesgo por horizonte. La prevalencia aumenta con $h$, lo que también eleva el PR-AUC.}
+\label{tab:ml}
+\end{table}
+
+El modelo supera a los baselines de climatología y persistencia en ROC-AUC y PR-AUC. Por ejemplo, en $h=7$ el modelo obtiene ROC-AUC 0,8825 y PR-AUC 0,3177, frente a 0,8271 y 0,1868 de la climatología por celda, 0,5340 y 0,0637 de la persistencia FIRMS, y 0,8604 y 0,2879 de la regresión logística. El Brier del modelo (0,0292) también es menor que el de la regresión logística (0,0966) en ese horizonte.
+
+La importancia por permutación en $h=7$ está dominada por la frecuencia histórica de fuego por celda (0,2217), los días desde el último fuego (0,0657), los días con fuego en 30 días (0,0123), el conteo de detecciones en 14 días (0,0120) y la frecuencia provincial-mensual (0,0117). Son variables plausibles, pero su importancia no implica causalidad.
+
+\subsubsection{Riesgo publicado y alertas ambientales}
+El artefacto de riesgo del 2026-11-15 contiene \Nceldas{} celdas: 856 Bajo, 916 Medio, 254 Alto y 40 Extremo. Los umbrales para $h=7$ son p50 $=0{,}005054$, p85 $=0{,}086304$ y p95 $=0{,}245562$. Los niveles son relativos a la distribución de validación; no son una norma oficial.
+
+El cruce con \Nsnap{} áreas protegidas del SNAP generó \Nalertas{} alertas: 56 predictivas y 133 observadas; 142 críticas y 47 altas. Galápagos se excluye de las alertas automáticas prioritarias por posible actividad volcánica. Las alertas se recalculan en cada consulta y no se persisten.
+
+\subsection{Interpretación y limitaciones del análisis}
+Los resultados describen patrones de detecciones, no de incendios confirmados. La concentración en la Costa y en ciertos meses es consistente con la estacionalidad de la quema, pero no prueba causalidad. La anomalía de abril de 2026 en Costa es un conteo inusualmente alto; puede reflejar un episodio real, un cambio de cobertura o una combinación de ambos. La interpretación requiere contexto meteorológico y validación local.
+
+El modelo tiene buen poder discriminativo (ROC-AUC 0,88--0,91), pero su precisión absoluta es baja porque el evento es raro. Un PR-AUC de 0,15 en $h=0$ significa que, incluso con buen ranking, la probabilidad de que una celda marcada tenga una detección es limitada. Los niveles Bajo/Medio/Alto/Extremo son relativos y deben presentarse como apoyo a la priorización, no como alerta oficial.
+
+% =====================================================================
+% 9. ARQUITECTURA Y DISEÑO DEL SISTEMA
+% =====================================================================
+\section{Arquitectura y diseño del sistema}
+
+\subsection{Arquitectura general}
+FuegoClaro se organiza en cinco capas:
+\begin{enumerate}
+  \item \textbf{Fuentes externas}: NASA FIRMS, Natural Earth, SNAP, Open-Meteo, AppEEARS y DEM.
+  \item \textbf{Ingesta y preparación}: scripts de descarga, normalización, regiones y construcción del dataset ML.
+  \item \textbf{Datos}: CSV canónico, manifiesto, GeoJSON, Parquet, modelo Joblib y artefactos de riesgo.
+  \item \textbf{Dominio y servicios}: reglas puras de agregación, comparación, anomalías, eventos, evidencia, riesgo y alertas.
+  \item \textbf{API y frontend}: FastAPI v1 y aplicación React con cinco vistas.
+\end{enumerate}
+
+\subsection{Diagrama de arquitectura}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=0.35cm,>=Latex]
+\node[cajanasa,text width=2.45cm] (ext) {Fuentes externas\\FIRMS · Natural Earth\\SNAP · Open-Meteo};
+\node[caja,text width=2.45cm,right=of ext] (etl) {Ingesta y ETL\\scripts/\\normalización};
+\node[caja,text width=2.45cm,right=of etl] (data) {Datos\\CSV · manifiesto\\Parquet · Joblib};
+\node[caja,text width=2.45cm,right=of data] (api) {API FastAPI\\v1\\servicios};
+\node[cajaember,text width=2.45cm,right=of api] (ui) {Frontend React\\5 vistas\\Leaflet};
+\draw[flecha] (ext) -- (etl);
+\draw[flecha] (etl) -- (data);
+\draw[flecha] (data) -- (api);
+\draw[flecha] (api) -- (ui);
+\node[caja,text width=4.4cm,below=0.7cm of data] (dom) {Dominio puro\\agregación · comparación · anomalías\\eventos · evidencia · riesgo};
+\node[caja,text width=4.4cm,below=0.7cm of api] (svc) {Servicios\\data\_\allowbreak{}store · eventos\\riesgo · alertas};
+\draw[flecha] (dom) -- (svc);
+\draw[flecha] (svc) -- (api);
+\draw[flecha] (dom) -- (data);
+\end{tikzpicture}
+\caption{Arquitectura lógica simplificada. El diagrama detallado se encuentra en el Anexo~A.}
+\label{fig:arquitectura}
+\end{figure}
+
+\subsection{Tecnologías utilizadas}
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}L{3.0cm}L{6.3cm}L{5.7cm}@{}}
+\toprule
+\textbf{Capa} & \textbf{Tecnologías} & \textbf{Función} \\
+\midrule
+Backend & Python 3.12, FastAPI, Uvicorn, Pydantic & API REST, validación, documentación OpenAPI. \\
+Datos & Pandas, NumPy, Shapely, PyArrow & Limpieza, agregaciones, geometría y Parquet. \\
+ML & scikit-learn, Joblib & Gradient boosting, calibración, serialización. \\
+Frontend & React 19, TypeScript, Vite, Tailwind & Interfaz, tipado, build y estilos. \\
+Mapas & Leaflet, React-Leaflet, MarkerCluster & Mapa interactivo y agrupamiento visual. \\
+Gráficos & Recharts & Series, barras, donuts y comparaciones. \\
+Infraestructura & Docker, Nginx, Render, GitHub Actions & Reproducibilidad, proxy, despliegue y CI. \\
+\bottomrule
+\end{tabularx}
+\caption{Tecnologías principales.}
+\label{tab:tecnologias}
+\end{table}
+
+\subsection{Diseño del frontend}
+El frontend es una aplicación React con enrutamiento del lado del cliente. Las rutas activas son:
+\begin{itemize}
+  \item \texttt{/}: dashboard.
+  \item \texttt{/mapa}: mapa interactivo con capas.
+  \item \texttt{/calendario}: calendario mensual.
+  \item \texttt{/comparador}: comparación MODIS/VIIRS.
+  \item \texttt{/metodologia}: metodología y procedencia.
+  \item \texttt{/hallazgos}: redirección a \texttt{/}.
+  \item \texttt{/incendios}: redirección a \texttt{/mapa}.
+  \item \texttt{/anomalias}: redirección a \texttt{/} con los parámetros de filtro.
+\end{itemize}
+Los filtros de periodo, región, provincia, cantón, sensor y confianza se sincronizan en la URL. Esa decisión permite compartir una vista, recargarla y conservar el contexto. La interfaz muestra telemetría de sensores, confianza numérica, FRP, cobertura y exportación, y mantiene las advertencias visibles en todas las vistas.
+
+\subsection{Diseño del backend}
+El backend separa rutas, servicios y dominio:
+\begin{itemize}
+  \item \texttt{app/api/v1/endpoints/}: controladores HTTP y parámetros.
+  \item \texttt{app/services/}: orquestación, carga de datos, caché y artefactos.
+  \item \texttt{app/domain/}: lógica pura de normalización, agregación, comparación, anomalías, eventos y evidencia.
+  \item \texttt{app/ml/}: dataset, features, entrenamiento e inferencia.
+  \item \texttt{app/core/}: configuración, errores y logging.
+\end{itemize}
+Los errores de la API usan el contrato \texttt{\{"error": \{"code", "message", "details"\}\}}. El almacén de datos carga el CSV y el manifiesto al inicio y admite modo \texttt{real}, \texttt{sample} o \texttt{empty}. Si no hay dataset, la interfaz lo indica y no inventa cifras.
+
+\subsection{Procesamiento y almacenamiento de datos}
+No hay base de datos relacional. El dataset canónico se carga en memoria al iniciar el backend. Los archivos principales son:
+\begin{itemize}
+  \item \texttt{data/processed/detections.csv} (29,8 MB; SHA-256 en el manifiesto);
+  \item \texttt{data/processed/manifest.json};
+  \item \texttt{data/regions/*.geojson};
+  \item \texttt{data/processed/ml/fire\_\allowbreak{}risk\_\allowbreak{}dataset.parquet} (3\,671\,282 filas, 210 columnas);
+  \item \texttt{data/processed/ml/risk\_\allowbreak{}model.joblib};
+  \item \texttt{data/processed/susceptibility/latest-h\{0,1,3,7\}.geojson}.
+\end{itemize}
+En Docker, \texttt{./data} se monta como volumen persistente. El servicio \texttt{risk-refresh} regenera las capas de riesgo al iniciar y luego cada 86\,400 segundos por defecto.
+
+\subsection{Integración de componentes}
+En desarrollo, el frontend llama a \url{http://localhost:8000/api/v1} mediante \texttt{VITE\_\allowbreak{}API\_\allowbreak{}BASE\_\allowbreak{}URL}. En Docker, Nginx sirve el build estático y reenvía \texttt{/api/v1} al servicio \texttt{backend:8000}; así se evita CORS y se usa un solo origen. En Render, el frontend se publica como sitio estático y el backend como servicio Docker; la URL de la API se inyecta en el build.
+
+\subsection{APIs y servicios externos}
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}L{3.2cm}L{4.2cm}L{7.6cm}@{}}
+\toprule
+\textbf{Servicio} & \textbf{Tipo} & \textbf{Uso} \\
+\midrule
+NASA FIRMS & API REST & Detecciones MODIS y VIIRS. \\
+NASA AppEEARS & API REST & NDVI MOD13Q1. \\
+Open-Meteo & API REST & Clima histórico para el modelo. \\
+Natural Earth & GeoJSON & Límites provinciales de referencia. \\
+SNAP / MAATE & GeoJSON & Áreas protegidas. \\
+Esri Basemaps & Tiles & Mapas base oscuro, satélite y relieve. \\
+OpenStreetMap & Tiles / datos & Atribución y referencia cartográfica. \\
+Render & Plataforma & Despliegue del frontend y backend. \\
+\bottomrule
+\end{tabularx}
+\caption{Servicios externos integrados.}
+\label{tab:servicios}
+\end{table}
+
+\subsection{Diseño de interfaces de usuario}
+La interfaz usa una paleta oscura con acentos ámbar y rojos para las detecciones, azul para el riesgo y verde para las áreas protegidas. Cada vista incluye un aviso científico y una explicación de lectura. El mapa permite activar o desactivar capas, cambiar el horizonte de riesgo y recentrar en Ecuador. Los popups muestran sensor, fecha local, hora, confianza, FRP y provincia.
+
+La accesibilidad se apoya en etiquetas textuales, contraste alto, navegación por teclado en los controles principales y textos alternativos en las explicaciones. La interfaz no depende solo del color: usa títulos, badges y descripciones.
+
+% =====================================================================
+% 10. IMPLEMENTACIÓN Y DESARROLLO
+% =====================================================================
+\section{Implementación y desarrollo}
+
+\subsection{Organización del repositorio}
+El código ejecutable vive en el directorio \texttt{Hackaton/}. La raíz del repositorio contiene el README general, la licencia y la configuración de integración continua. La Tabla~\ref{tab:estructura} resume la estructura.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}L{4.4cm}L{10.6cm}@{}}
+\toprule
+\textbf{Directorio} & \textbf{Contenido y responsabilidad} \\
+\midrule
+\texttt{backend/app/} & Aplicación FastAPI: rutas, servicios, dominio puro, módulos de ML y configuración. \\
+\texttt{backend/app/api/v1/} & Controladores HTTP versionados y contrato de errores. \\
+\texttt{backend/app/domain/} & Reglas puras de normalización, agregación, comparación, anomalías, eventos y evidencia. \\
+\texttt{backend/app/services/} & Carga del dataset, caché, artefactos de riesgo, alertas y orquestación. \\
+\texttt{backend/app/ml/} & Construcción del panel, \emph{features}, entrenamiento e inferencia. \\
+\texttt{frontend/src/} & Aplicación React: páginas, componentes, contexto de filtros, hooks y cliente HTTP. \\
+\texttt{scripts/} & Ingesta, regiones, dataset de riesgo, entrenamiento, inferencia y planificador. \\
+\texttt{data/} & CSV canónico, manifiesto, GeoJSON, muestras, caché y artefactos de ML. \\
+\texttt{tests/backend/} & 38 pruebas automatizadas en 12 archivos. \\
+\texttt{docs/} & Documentación técnica, metodológica y este informe. \\
+\texttt{docker-compose.yml} & Backend, frontend y servicio de actualización de riesgo. \\
+\bottomrule
+\end{tabularx}
+\caption{Estructura principal del repositorio.}
+\label{tab:estructura}
+\end{table}
+
+\subsection{Backend: capas y módulos}
+El backend se implementó con FastAPI y se organiza en cuatro capas. La capa de rutas valida parámetros y construye respuestas; la capa de servicios carga y cachea el dataset y los artefactos; la capa de dominio contiene funciones puras y testeables; la capa de ML construye el panel celda-día, entrena y aplica el modelo. La aplicación no usa base de datos: al iniciar, el servicio de datos lee \texttt{detections.csv} y \texttt{manifest.json}, y determina el modo \texttt{real}, \texttt{sample} o \texttt{empty}.
+
+Todas las respuestas de error respetan el contrato \texttt{\{"error": \{"code", "message", "details"\}\}}. Esa decisión facilita el manejo homogéneo en el frontend y evita que un fallo se presente como una lista vacía. La documentación interactiva está disponible en \texttt{/docs} y el prefijo de la API es \texttt{/api/v1}.
+
+\subsection{Endpoints implementados}
+La API expone 21 endpoints agrupados por dominio. La Tabla~\ref{tab:endpoints} los enumera; todos fueron verificados contra la aplicación en ejecución.
+
+\begin{table}[H]
+\centering
+\scriptsize
+\begin{tabularx}{\textwidth}{@{}L{4.9cm}L{4.6cm}L{5.6cm}@{}}
+\toprule
+\textbf{Endpoint} & \textbf{Grupo} & \textbf{Función} \\
+\midrule
+\texttt{/health} & Sistema & Estado del servicio y del dataset. \\
+\texttt{/meta} & Sistema & Versión, modo, cobertura, sensores, regiones y límites. \\
+\texttt{/regions} & Sistema & Regiones, provincias y cantones con conteos. \\
+\texttt{/regions/geojson} & Sistema & Geometrías provinciales para el mapa. \\
+\texttt{/provenance} & Sistema & Manifiesto, hashes, fuentes y transformaciones. \\
+\midrule
+\texttt{/detections} & Detecciones & Listado filtrado con paginación y formato JSON o GeoJSON. \\
+\texttt{/detections/\{id\}} & Detecciones & Detalle de una detección por identificador. \\
+\texttt{/export/detections.csv} & Detecciones & Exportación CSV con los filtros activos. \\
+\midrule
+\texttt{/stats/summary} & Analítica & Indicadores del periodo consultado. \\
+\texttt{/stats/timeseries} & Analítica & Serie diaria, semanal o mensual. \\
+\texttt{/calendar} & Analítica & Calendario diario o estacionalidad mensual. \\
+\texttt{/comparison} & Analítica & Comparación MODIS/VIIRS con el mismo periodo. \\
+\texttt{/anomalies} & Analítica & z-score, p-valor y control FDR. \\
+\texttt{/insights} & Analítica & Hallazgos deterministas trazables. \\
+\texttt{/analytics/summary} & Analítica & Composición de detecciones, eventos y riesgo. \\
+\midrule
+\texttt{/fire-events} & Eventos & Agrupaciones ST-DBSCAN en GeoJSON, dashboard o JSON. \\
+\texttt{/fire-events/\{id\}} & Eventos & Detalle trazable de un evento agrupado. \\
+\midrule
+\texttt{/susceptibility} & Riesgo & Celdas de susceptibilidad publicadas por horizonte. \\
+\texttt{/susceptibility/point} & Riesgo & Inferencia puntual para una fecha y horizonte. \\
+\texttt{/protected-areas} & Ambiental & Áreas protegidas del SNAP normalizadas. \\
+\texttt{/environmental-alerts} & Ambiental & Alertas efímeras por cruce con SNAP. \\
+\bottomrule
+\end{tabularx}
+\caption{Endpoints de la API v1 implementados y verificados.}
+\label{tab:endpoints}
+\end{table}
+
+Los filtros comunes son periodo (\texttt{start}, \texttt{end}), región, provincia, cantón, sensor y confianza. La exportación CSV usa los mismos filtros que la vista, de modo que el archivo descargado corresponde a lo que el usuario está observando. La paginación se aplica en \texttt{/detections} y en \texttt{/fire-events}.
+
+\subsection{Frontend: vistas, estado y componentes}
+El frontend es una aplicación React 19 con TypeScript y Vite. Las rutas activas son \texttt{/} (dashboard), \texttt{/mapa}, \texttt{/calendario}, \texttt{/comparador} y \texttt{/metodologia}. Las rutas antiguas se conservan como redirecciones: \texttt{/incendios} lleva a \texttt{/mapa}, \texttt{/hallazgos} a \texttt{/} y \texttt{/anomalias} a \texttt{/} con los parámetros de filtro. Esa decisión evita enlaces rotos en materiales ya difundidos.
+
+El estado de filtros vive en \texttt{FiltersContext.tsx} y se sincroniza con la URL mediante \texttt{useSearchParams}. Al cambiar periodo, región, provincia, cantón, sensor o confianza, la URL se actualiza y las vistas vuelven a consultar la API. La consecuencia práctica es que una vista puede compartirse, recargarse o guardarse como marcador sin perder el contexto.
+
+Los componentes principales son:
+\begin{itemize}
+  \item \texttt{FiresMap.tsx}: mapa Leaflet con agrupamiento de marcadores, capas de riesgo, SNAP y alertas, y tres mapas base Esri (oscuro, satélite e imagen de relieve).
+  \item \texttt{FiltersBar.tsx} y \texttt{ProvinceMultiSelect.tsx}: selección de periodo, territorio, sensor y confianza.
+  \item \texttt{Sidebar.tsx}: navegación principal y selector de tema claro u oscuro.
+  \item \texttt{Charts.tsx}: series, barras, donuts y comparaciones con Recharts.
+  \item \texttt{AnomaliesSection.tsx}: listado de anomalías con z-score, valor observado y línea base.
+  \item \texttt{Primitives.tsx} y \texttt{Layout.tsx}: tarjetas, badges, avisos y estructura visual.
+\end{itemize}
+
+El cliente HTTP está en \texttt{services/api.ts} y los hooks de carga en \texttt{hooks/useApi.ts} y \texttt{hooks/useFireDashboard.ts}. El build de producción (\texttt{tsc -b \&\& vite build}) y el lint con oxlint se ejecutan sin errores; quedan dos advertencias preexistentes que no afectan el funcionamiento.
+
+\subsection{Interfaz analítica y advertencias}
+La versión actual de la interfaz opera con un único nivel de detalle orientado al análisis. El panel principal muestra telemetría de satélites, confianza, FRP, cobertura y series por sensor; no existe un modo simplificado que oculte esas variables. Esa decisión evita que dos personas vean cifras distintas según el perfil y garantiza que las advertencias acompañen siempre a los datos.
+
+La lectura se apoya en tres elementos: el encabezado del panel, que declara la fuente y la resolución de cada sensor; las tarjetas de contexto, que explican que una detección no es un incendio y que los conteos no son superficie quemada; y la página de metodología, que documenta fuentes, transformaciones y límites. La Tabla~\ref{tab:modos} resume los elementos principales.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}L{4.2cm}L{10.8cm}@{}}
+\toprule
+\textbf{Elemento} & \textbf{Función} \\
+\midrule
+Encabezado & Fuente, resolución de cada sensor y versión del dataset. \\
+Tarjetas KPI & Detecciones, balance VIIRS/MODIS, FRP y alta confiabilidad. \\
+Series y mapas & Evolución temporal, regiones, provincias y observaciones recientes. \\
+Avisos & Límites de interpretación y recomendaciones de prevención. \\
+Exportación & Descarga CSV con los filtros activos. \\
+\bottomrule
+\end{tabularx}
+\caption{Elementos de la interfaz y su función.}
+\label{tab:modos}
+\end{table}
+
+Todas las vistas conservan el aviso de que una detección no es un incendio confirmado. La interfaz no oculta la incertidumbre: la muestra junto a cada indicador.
+
+\subsection{Scripts de datos y de aprendizaje automático}
+\begin{table}[H]
+\centering
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}L{6.1cm}L{8.9cm}@{}}
+\toprule
+\textbf{Script} & \textbf{Función} \\
+\midrule
+\texttt{scripts/ingest\_\allowbreak{}firms.py} & Descarga FIRMS por bloques, normaliza, valida y publica el dataset y el manifiesto. \\
+\texttt{scripts/build\_\allowbreak{}regions.py} & Construye las capas de región, provincia y cantón. \\
+\texttt{scripts/build\_\allowbreak{}fire\_\allowbreak{}risk\_\allowbreak{}dataset.py} & Arma el panel celda-día con clima, DEM, NDVI e historial. \\
+\texttt{scripts/train\_\allowbreak{}fire\_\allowbreak{}risk\_\allowbreak{}model.py} & Entrena y calibra un modelo por horizonte y guarda métricas. \\
+\texttt{scripts/build\_\allowbreak{}susceptibility\_\allowbreak{}map.py} & Genera los GeoJSON de riesgo por horizonte. \\
+\texttt{scripts/predict\_\allowbreak{}fire\_\allowbreak{}risk.py} & Ejecuta inferencia puntual o por lote. \\
+\texttt{susceptibility\_\allowbreak{}scheduler.py} & Recalcula las capas de riesgo cada 86\,400 segundos. \\
+\texttt{scripts/check\_\allowbreak{}dataset.py} & Verifica integridad, conteos y consistencia del dataset. \\
+\bottomrule
+\end{tabularx}
+\caption{Scripts principales y su responsabilidad.}
+\label{tab:scripts}
+\end{table}
+
+El dataset de riesgo es resumible: los bloques ya calculados se guardan en \texttt{data/cache/}. Esa decisión permitió iterar sobre el modelo sin repetir todas las consultas externas. Para pruebas sin red existe un modo limitado con \texttt{--limit-cells 100 --skip-weather --skip-dem --skip-ndvi}.
+
+\subsection{Pruebas automatizadas}
+La suite cubre normalización, validación, agregación, anomalías, eventos, servicios ambientales, riesgo, dataset de ML, inferencia y arquitectura por capas. La Tabla~\ref{tab:pruebas} distribuye las 38 pruebas.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}L{5.2cm}rL{7.4cm}@{}}
+\toprule
+\textbf{Archivo} & \textbf{Pruebas} & \textbf{Cobertura principal} \\
+\midrule
+\texttt{test\_\allowbreak{}fire\_\allowbreak{}events.py} & 9 & Agrupamiento, severidad y geometrías de eventos. \\
+\texttt{test\_\allowbreak{}api.py} & 5 & Contrato de endpoints, filtros y errores. \\
+\texttt{test\_\allowbreak{}normalization.py} & 4 & Esquema canónico, confianza y hora local. \\
+\texttt{test\_\allowbreak{}ml\_\allowbreak{}dataset.py} & 4 & Panel celda-día, etiquetas futuras y unicidad. \\
+\texttt{test\_\allowbreak{}ml\_\allowbreak{}inference.py} & 3 & Inferencia puntual y consistencia del modelo. \\
+\texttt{test\_\allowbreak{}aggregation.py} & 3 & Totales, series y comparaciones. \\
+\texttt{test\_\allowbreak{}services\_\allowbreak{}susceptibility.py} & 2 & Carga de artefactos y respuesta ante ausencia. \\
+\texttt{test\_\allowbreak{}services\_\allowbreak{}fire\_\allowbreak{}events.py} & 2 & Servicio de eventos y filtros. \\
+\texttt{test\_\allowbreak{}services\_\allowbreak{}environmental.py} & 2 & Cruce con SNAP y reglas de alerta. \\
+\texttt{test\_\allowbreak{}architecture\_\allowbreak{}layers.py} & 2 & Separación de capas y dependencias. \\
+\texttt{test\_\allowbreak{}validation.py} & 1 & Reglas de validación y descartes. \\
+\texttt{test\_\allowbreak{}anomalies.py} & 1 & z-score, FDR y umbrales. \\
+\midrule
+\textbf{Total} & \textbf{38} & 12 archivos \\
+\bottomrule
+\end{tabularx}
+\caption{Distribución de las pruebas automatizadas.}
+\label{tab:pruebas}
+\end{table}
+
+Las pruebas se ejecutan con \texttt{backend/.venv/bin/python -m pytest -q} en Linux o macOS y con \texttt{backend\textbackslash.venv\textbackslash Scripts\textbackslash python.exe -m pytest -q} en Windows. En Docker se ejecutan con \texttt{docker compose run --rm backend python -m pytest -q}. Las 38 pruebas aprueban en el contenedor.
+
+\subsection{Integración continua y despliegue}
+El repositorio incluye un flujo de GitHub Actions que se activa en \emph{push} y \emph{pull request} sobre las ramas principales. El flujo tiene dos trabajos: pruebas de backend con Python 3.12 y construcción del frontend con TypeScript y Vite. Si cualquiera falla, la integración queda marcada como fallida.
+
+El despliegue usa tres piezas:
+\begin{enumerate}
+  \item \textbf{Backend}: imagen Docker con Uvicorn, publicada en Render y con la clave de FIRMS como variable de entorno.
+  \item \textbf{Frontend}: build estático servido por Nginx o por Render, con \texttt{VITE\_\allowbreak{}API\_\allowbreak{}BASE\_\allowbreak{}URL} apuntando a la API.
+  \item \textbf{Risk-refresh}: contenedor que recalcula las capas de riesgo al iniciar y luego de forma periódica.
+\end{enumerate}
+
+En local, \texttt{docker compose up -d --build} levanta backend en el puerto 8000 y frontend en el 5173. Los puertos pueden cambiarse con \texttt{BACKEND\_\allowbreak{}PORT} y \texttt{FRONTEND\_\allowbreak{}PORT}. En Render, el plan gratuito puede suspender el backend por inactividad; la primera consulta después de la suspensión tarda unos segundos. Esa limitación se documenta en el Anexo~F.
+
+\subsection{Decisiones de diseño y dificultades técnicas}
+\begin{itemize}
+  \item \textbf{Sin base de datos}: el dataset cabe en memoria y se versiona como CSV; se gana simplicidad y reproducibilidad, se pierde escritura concurrente.
+  \item \textbf{Fallo estricto en la ingesta}: si FIRMS falla, no se publica un dataset parcial. La alternativa —publicar y advertir— se descartó porque un archivo incompleto puede pasar desapercibido.
+  \item \textbf{Confianza sin falsa equivalencia}: VIIRS conserva categorías y MODIS conserva su score. No se inventó una escala común.
+  \item \textbf{Cuadrícula de riesgo separada}: la celda de $0{,}1^\circ$ se usa para modelar, no para sumar detecciones.
+  \item \textbf{Filtros en la URL}: permite compartir y reproducir una vista, a costa de URLs más largas.
+  \item \textbf{Galápagos fuera de alertas automáticas}: evita reportar actividad volcánica como alerta de incendio.
+  \item \textbf{Zonas horarias explícitas}: UTC-5 continental y UTC-6 insular; sin esta regla, el calendario se desplaza un día.
+\end{itemize}
+
+Las dificultades principales fueron la heterogeneidad de los productos FIRMS, la disponibilidad variable de los productos SP y NRT, la conciliación entre fecha UTC y local, la construcción del panel de riesgo sin fuga temporal y la verificación visual de una interfaz con gráficos animados. Todas quedaron documentadas en el repositorio o en este informe.
+
+% =====================================================================
+% 11. RESULTADOS Y VALIDACIÓN
+% =====================================================================
+\section{Resultados y validación}
+
+\subsection{Verificación de integridad del dataset}
+La versión publicada del dataset es \texttt{fuegoclaro-20261113T003529Z}. El manifiesto registra 178\,121 registros descargados de cuatro productos, 61\,392 puntos excluidos por quedar fuera de las provincias de Ecuador y \Ntotal{} registros válidos. No se reportaron descartes por coordenadas inválidas, fechas inválidas, campos faltantes ni duplicados. El archivo \texttt{detections.csv} tiene 29,8 MB y su hash SHA-256 está consignado en el manifiesto.
+
+Las comprobaciones ejecutadas fueron:
+\begin{enumerate}
+  \item conciliación entre el total del manifiesto y las filas del CSV;
+  \item unicidad del identificador determinista;
+  \item coordenadas dentro del \emph{bounding box} y provincia asignada;
+  \item coherencia entre fecha UTC y fecha local;
+  \item correspondencia entre el producto de origen y la etiqueta de sensor;
+  \item presencia de las 24 provincias y de las 4 regiones naturales;
+  \item consistencia entre la muestra offline y el esquema canónico.
+\end{enumerate}
+
+\subsection{Resultados de la ventana de análisis}
+La ventana por defecto del sistema es 2025-11-13 a 2026-11-12. En ella se observaron \Nventana{} detecciones en 351 de 365 días, con un promedio de 48,12 detecciones por día y un FRP total de 187\,799,5 MW. La composición fue de \NventanaModis{} MODIS (15,17\,\%) y \NventanaViirs{} VIIRS (84,83\,\%), con una razón VIIRS/MODIS de 5,59.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}L{6.4cm}R{3.4cm}L{4.4cm}@{}}
+\toprule
+\textbf{Indicador de la ventana} & \textbf{Valor} & \textbf{Observación} \\
+\midrule
+Detecciones totales & \Nventana & 2025-11-13 a 2026-11-12 \\
+Días con al menos una detección & 351 & De 365 días calendario \\
+Promedio diario & 48,12 & Sobre 365 días calendario \\
+FRP total & 187\,799,5 MW & Suma de registros con FRP \\
+Detecciones MODIS & \NventanaModis & 15,17\,\% del total \\
+Detecciones VIIRS & \NventanaViirs & 84,83\,\% del total \\
+Razón VIIRS/MODIS & 5,59 & Conteo de píxeles, no área \\
+Días activos MODIS & 262 & Cobertura 71,78\,\% \\
+Días activos VIIRS & 341 & Cobertura 93,42\,\% \\
+Máximo diario MODIS & 230 & Pico de píxeles \\
+Máximo diario VIIRS & 993 & Pico de píxeles \\
+\bottomrule
+\end{tabularx}
+\caption{Resultados verificados de la ventana por defecto.}
+\label{tab:ventana}
+\end{table}
+
+La diferencia de días activos es un resultado en sí misma: VIIRS observó actividad en 341 días y MODIS en 262. Comparar totales sin considerar esa diferencia de cobertura favorece al sensor con más días efectivos. Por eso el comparador muestra la cobertura junto a los conteos.
+
+\subsection{Eventos espaciotemporales}
+El agrupamiento ST-DBSCAN generó \Neventos{} eventos en la ventana: 1\,098 alertas rojas, 2\,548 alertas medias y 4\,576 quemas menores. La distribución está dominada por eventos de baja intensidad, lo que es coherente con un territorio donde la quema agrícola de pequeña escala es frecuente.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}L{3.8cm}rL{7.9cm}@{}}
+\toprule
+\textbf{Severidad del evento} & \textbf{Eventos} & \textbf{Regla aplicada} \\
+\midrule
+Alerta roja & 1\,098 & FRP total $>100$ MW o al menos una detección nocturna. \\
+Alerta media & 2\,548 & FRP entre 10 y 100 MW o grupo multipunto. \\
+Quema menor & 4\,576 & FRP bajo y comportamiento diurno. \\
+\midrule
+\textbf{Total} & \textbf{8\,222} & Agrupaciones de detecciones, no incendios confirmados. \\
+\bottomrule
+\end{tabularx}
+\caption{Eventos agrupados en la ventana por defecto según las reglas de severidad.}
+\label{tab:eventos}
+\end{table}
+
+Los eventos son una unidad de análisis intermedia. No equivalen a incendios: dos eventos separados pueden corresponder al mismo incendio si la nubosidad interrumpió la observación, y un evento puede contener quemas agrícolas distintas. La utilidad está en priorizar la revisión, no en contar siniestros.
+
+\subsection{Anomalías estadísticas}
+Se evaluaron 2\,654 combinaciones de fecha, región y sensor. Se marcaron 73 anomalías altas (2,75\,\% de las pruebas), ninguna baja, en Costa, Sierra y Amazonía. El máximo $|z|$ fue 35,28 el 2026-04-24 en Costa para VIIRS: 32 detecciones observadas frente a una media de 0,53 y una desviación de 0,89.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+\textbf{Fecha} & \textbf{Región} & \textbf{Sensor} & \textbf{Observado} & \textbf{Media} & \textbf{$z$} \\
+\midrule
+2026-04-24 & Costa & VIIRS & 32 & 0,53 & 35,28 \\
+2026-05-26 & Costa & VIIRS & 53 & 2,00 & 14,25 \\
+2026-04-22 & Costa & VIIRS & 9 & 0,47 & 12,19 \\
+2026-03-19 & Costa & VIIRS & 17 & 0,57 & 11,04 \\
+2026-08-12 & Sierra & VIIRS & 169 & 12,22 & 10,29 \\
+2025-12-29 & Sierra & MODIS & 9 & 0,45 & 10,11 \\
+2026-08-02 & Sierra & MODIS & 26 & 1,78 & 9,01 \\
+2026-05-22 & Costa & VIIRS & 25 & 1,25 & 8,95 \\
+\bottomrule
+\end{tabular}
+\caption{Principales anomalías de la ventana por defecto. Todas superan $|z|\ge2{,}5$ y $q\le0{,}05$.}
+\label{tab:anomalias}
+\end{table}
+
+La anomalía de abril de 2026 debe leerse como un conteo inusualmente alto respecto a la línea base, no como un incendio confirmado. Puede reflejar un episodio real, un cambio en la cobertura de nubes o una combinación de factores. El sistema la señala para revisión; no la explica por sí solo.
+
+\subsection{Riesgo publicado y alertas ambientales}
+El artefacto de riesgo \texttt{fuegoclaro-risk-20261114T225413Z} contiene \Nceldas{} celdas. La distribución por banda es 856 Bajo, 916 Medio, 254 Alto y 40 Extremo. Para $h=7$, los umbrales son p50 $=0{,}005054$, p85 $=0{,}086304$ y p95 $=0{,}245562$.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}L{3.0cm}rL{9.0cm}@{}}
+\toprule
+\textbf{Banda} & \textbf{Celdas} & \textbf{Lectura} \\
+\midrule
+Bajo & 856 & Probabilidad bajo el percentil 50 de validación. \\
+Medio & 916 & Entre los percentiles 50 y 85. \\
+Alto & 254 & Entre los percentiles 85 y 95. \\
+Extremo & 40 & Sobre el percentil 95. \\
+\midrule
+\textbf{Total} & \textbf{2\,066} & Bandas relativas, no una norma oficial. \\
+\bottomrule
+\end{tabularx}
+\caption{Distribución de celdas por banda de riesgo.}
+\label{tab:bandas}
+\end{table}
+
+El cruce con \Nsnap{} áreas protegidas del SNAP produjo \Nalertas{} alertas: 56 predictivas y 133 observadas; 142 críticas y 47 altas. Una alerta predictiva combina una celda de riesgo Alto o Extremo con un polígono SNAP; una observada exige al menos una detección puntual dentro del área. Galápagos permanece visible en el mapa, pero se excluye de las alertas automáticas prioritarias.
+
+\subsection{Validación del modelo}
+El modelo se evaluó con una partición temporal: el conjunto de prueba contiene fechas posteriores a las de entrenamiento y validación. Esa decisión es más exigente que una partición aleatoria y evita que el modelo memorice días cercanos. La Tabla~\ref{tab:baselines} compara el modelo con tres referencias en los horizontes 0 y 7.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+\textbf{Modelo} & \textbf{ROC h0} & \textbf{PR h0} & \textbf{Brier h0} & \textbf{ROC h7} & \textbf{PR h7} & \textbf{Brier h7} \\
+\midrule
+Climatología por celda & 0,8368 & 0,0635 & 0,0061 & 0,8271 & 0,1868 & 0,0336 \\
+Persistencia FIRMS & 0,5718 & 0,0272 & 0,0105 & 0,5340 & 0,0637 & 0,0374 \\
+Regresión logística & 0,8970 & 0,1316 & 0,0627 & 0,8604 & 0,2879 & 0,0966 \\
+\textbf{FuegoClaro} & \textbf{0,9128} & \textbf{0,1504} & \textbf{0,0056} & \textbf{0,8825} & \textbf{0,3177} & \textbf{0,0292} \\
+\bottomrule
+\end{tabular}
+\caption{Comparación con baselines en los horizontes 0 y 7. Métricas sobre el conjunto de prueba.}
+\label{tab:baselines}
+\end{table}
+
+El modelo supera a los tres baselines en ROC-AUC y PR-AUC en ambos horizontes, y obtiene el menor Brier. La mejora sobre la regresión logística es moderada en ROC-AUC (0,0158 en $h=0$ y 0,0221 en $h=7$), pero grande en calibración: el Brier baja de 0,0627 a 0,0056 en $h=0$ y de 0,0966 a 0,0292 en $h=7$. Esa diferencia importa porque las bandas de riesgo se construyen sobre probabilidades calibradas.
+
+La precisión en el 10\,\% de celdas con mayor probabilidad es 17,85\,\% en $h=0$ y 20,07\,\% en $h=7$. La tasa base es 0,62\,\% y 3,64\,\%, respectivamente. Es decir, el modelo concentra los positivos mucho mejor que el azar, pero la mayoría de las celdas marcadas no tendrá una detección en el horizonte. Esa es la razón por la que el producto se presenta como priorización y no como alerta.
+
+\subsection{Verificación de la API y del frontend}
+La API se verificó en ejecución: \texttt{/health} respondió 200 con el dataset en modo \texttt{real}; \texttt{/stats/summary} devolvió \Nventana{} detecciones para la ventana por defecto; \texttt{/comparison} devolvió la razón 5,59; \texttt{/anomalies} devolvió 73 marcadas y un máximo $|z|$ de 35,28; \texttt{/fire-events} devolvió \Neventos{} eventos; \texttt{/susceptibility} devolvió \Nceldas{} celdas; y \texttt{/environmental-alerts} devolvió \Nalertas{} alertas.
+
+El frontend se verificó con el build de producción y con capturas de las cinco vistas. El dashboard mostró 17\,562 detecciones, 351 días y Manabí como provincia principal; el comparador mostró 14\,898 VIIRS y 2\,664 MODIS con 93\,\% y 72\,\% de cobertura; el calendario mostró noviembre de 2026 con 142 detecciones en 12 días; el mapa mostró las capas de detecciones, riesgo y SNAP; la página de metodología mostró la cadena completa y el anexo técnico de reproducibilidad.
+
+\subsection{Cumplimiento de los requisitos del reto}
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}L{5.0cm}L{7.1cm}L{2.9cm}@{}}
+\toprule
+\textbf{Requisito del reto} & \textbf{Evidencia en FuegoClaro} & \textbf{Estado} \\
+\midrule
+Armonizar MODIS y VIIRS & Esquema canónico, 116\,729 registros, confianza original conservada. & Cumplido \\
+Aplicación web para explorar & Cinco vistas, mapa multicapa, filtros en URL y exportación. & Cumplido \\
+Estudiar patrones & Series, calendario, regiones, provincias y comparación. & Cumplido \\
+Identificar periodos críticos & Anomalías, eventos y concentración mensual. & Cumplido \\
+Declarar límites de cobertura & Avisos en la interfaz, página de metodología y este informe. & Cumplido \\
+Validar con incendios confirmados & No se dispone de un registro oficial cruzado. & Pendiente \\
+Emitir alertas oficiales & El sistema es exploratorio y no sustituye a las autoridades. & Fuera de alcance \\
+\bottomrule
+\end{tabularx}
+\caption{Contraste entre los requisitos del reto y la evidencia disponible.}
+\label{tab:cumplimiento}
+\end{table}
+
+\subsection{Síntesis de resultados}
+Los resultados permiten afirmar que: (i) el dataset es consistente y trazable; (ii) la ventana por defecto contiene \Nventana{} detecciones con una fuerte concentración en la Costa; (iii) VIIRS aporta más detecciones y más días activos que MODIS, sin que eso implique más área quemada; (iv) el agrupamiento y las anomalías identifican episodios que merecen revisión; (v) el modelo discrimina mejor que los baselines y está calibrado; y (vi) las alertas ambientales cruzan riesgo y SNAP con reglas explícitas. La validación externa con incendios confirmados sigue pendiente y se declara como limitación.
+
+% =====================================================================
+% 12. DISCUSIÓN
+% =====================================================================
+\section{Discusión}
+
+\subsection{Patrones territoriales y temporales}
+La Costa concentra 53\,053 de las \Ntotal{} detecciones del dataset (45,45\,\%) y 52,71\,\% de la ventana por defecto. Manabí, Guayas, Los Ríos y Loja aparecen de forma recurrente entre las provincias con más registros. Esa concentración es consistente con la presencia de actividad agrícola, pastizales y quemas de preparación de suelo, pero el conteo por sí solo no permite atribuir causalidad. Para afirmar que una provincia tiene más incendios haría falta cruzar detecciones con partes oficiales, uso del suelo, combustible y condiciones meteorológicas.
+
+El patrón temporal también es heterogéneo. El dataset completo tiene picos en 2022 (40\,890) y 2024 (38\,406), y un mínimo relativo en 2023 (13\,072). En la ventana por defecto, diciembre de 2025 concentra 8\,086 detecciones y el 11 de diciembre de 2025 registra 1\,223. En 2026 se observa un repunte en agosto (1\,754) y septiembre (1\,698), seguido de una caída en octubre (919) y noviembre (142 hasta el día 12). Estas variaciones pueden reflejar estacionalidad, condiciones de nubosidad, cambios en el uso del suelo o una combinación de factores; el sistema las describe, no las explica.
+
+Galápagos es un caso ilustrativo de por qué el contexto es obligatorio. Con 19\,531 detecciones en el dataset completo, ocupa el cuarto lugar por región y el primero por provincia. Sin embargo, su actividad volcánica puede producir anomalías térmicas que no son incendios. Presentar ese total como “la provincia con más incendios” sería un error. FuegoClaro mantiene Galápagos visible en el mapa, pero la excluye de las alertas automáticas prioritarias y advierte sobre su origen volcánico.
+
+\subsection{Por qué los conteos MODIS y VIIRS no son equivalentes}
+La razón de conteos en la ventana es 5,59, mientras que la razón de áreas de píxel es cercana a 7 ($1$ km$^2$ frente a $0{,}14$ km$^2$). Si los conteos dependieran solo del área del píxel, la razón esperada sería distinta; además, la sensibilidad, el algoritmo, el horario y la fragmentación del fuego modifican el resultado. La diferencia entre ambas razones es una advertencia empírica: no hay una regla de conversión estable.
+
+El FRP medio refuerza la advertencia. MODIS tiene un FRP medio de 25,55 MW y VIIRS de 8,04 MW, aunque VIIRS tiene 5,59 veces más detecciones. Un píxel MODIS más grande integra más energía y puede superar el umbral con más facilidad; un píxel VIIRS más pequeño detecta fuegos menores y más numerosos. El promedio de FRP no mide gravedad ecológica ni área quemada.
+
+La cobertura agrega otra diferencia: MODIS tuvo 262 días activos y VIIRS 341 en la misma ventana. Comparar totales sin ajustar por cobertura favorece al sensor que observó más días. Por eso el comparador muestra conteos, participación, días activos y cobertura en la misma pantalla, y la página de metodología explica que la comparación es descriptiva.
+
+\subsection{El valor de la armonización}
+La armonización de FuegoClaro no produce un sensor sintético ni un índice único. Produce un lenguaje común: mismas fechas, mismo territorio, mismos filtros, misma procedencia y misma forma de declarar la confianza. Ese lenguaje permite que un analista compare sin mezclar unidades y que un ciudadano entienda qué está viendo.
+
+La decisión de conservar \texttt{confidence\_\allowbreak{}raw} y \texttt{confidence\_\allowbreak{}level} evita una falsa precisión. Convertir las letras de VIIRS a un score 0--100 habría producido números comparables solo en apariencia. La decisión de conservar el producto de origen permite auditar si un registro proviene de procesamiento estándar o de tiempo casi real. La decisión de calcular la hora local evita que el calendario se desplace un día en Galápagos.
+
+\subsection{El modelo como apoyo a la priorización}
+El modelo tiene un ROC-AUC de 0,9128 en $h=0$ y 0,8825 en $h=7$, pero su PR-AUC es 0,1504 y 0,3177. Esa combinación es típica de eventos raros: el modelo ordena bien, pero la probabilidad absoluta de acierto es baja. Presentar las celdas como “riesgo extremo” sin explicar que la banda es relativa induciría a error.
+
+La comparación con baselines muestra que el esfuerzo de modelado aporta valor: supera a la climatología, a la persistencia y a la regresión logística en discriminación, y mejora notablemente la calibración. El Brier de 0,0056 en $h=0$ indica que las probabilidades están bien ajustadas en promedio; no indica que cada predicción sea correcta.
+
+El uso previsto es la priorización: decidir qué celdas revisar, dónde reforzar la comunicación o qué zonas cruzar con áreas protegidas. No es un sistema de alerta temprana certificado ni un sustituto de la observación de campo.
+
+\subsection{Relación con productos oficiales}
+NASA FIRMS publica detecciones de focos activos; los productos de área quemada, como MCD64A1 o los inventarios globales, estiman superficie afectada con otra metodología. FuegoClaro trabaja con lo primero y no calcula lo segundo. Por eso no compite con los productos de área quemada: los complementa al ofrecer exploración interactiva, comparación de sensores y contexto territorial.
+
+De la misma manera, las alertas ambientales de FuegoClaro no son alertas oficiales. Son cruces reproducibles entre riesgo, eventos y áreas protegidas que pueden apoyar una revisión, pero no reemplazan a los organismos de gestión de riesgo ni a los servicios de emergencia.
+
+\subsection{Lecciones aprendidas}
+\begin{itemize}
+  \item \textbf{Declarar los límites es parte del producto}: los avisos y la página de metodología no son un adorno; evitan interpretaciones erróneas.
+  \item \textbf{La reproducibilidad exige decisiones incómodas}: fallar en la ingesta en lugar de publicar datos parciales cuesta disponibilidad, pero protege la confianza.
+  \item \textbf{La comparación necesita contexto}: mostrar cobertura y días activos junto a los conteos cambia la lectura.
+  \item \textbf{Las reglas simples son auditables}: la severidad de eventos y las bandas de riesgo se pueden explicar y revisar.
+  \item \textbf{La interfaz también educa}: la telemetría, las advertencias y la página de metodología permiten interpretar los datos sin ocultar límites.
+\end{itemize}
+
+% =====================================================================
+% 13. LIMITACIONES Y CONSIDERACIONES ÉTICAS
+% =====================================================================
+\section{Limitaciones y consideraciones éticas}
+
+\subsection{Limitaciones de los datos}
+\begin{itemize}
+  \item \textbf{Detección no es incendio}: un píxel térmico puede corresponder a un incendio, una quema agrícola, una industria, un mechero o un volcán.
+  \item \textbf{Sin área quemada}: el sistema no mide hectáreas, severidad ecológica ni pérdidas. Los conteos y el FRP no son superficie.
+  \item \textbf{Cobertura parcial}: nubes, humo y geometría de observación pueden ocultar fuegos; la ausencia de detecciones no prueba ausencia de fuego.
+  \item \textbf{Resolución}: MODIS ($\sim1$ km) y VIIRS ($375$ m) tienen distinta sensibilidad y distinto tamaño de píxel.
+  \item \textbf{Productos mezclados}: los tramos SP y NRT pueden diferir en versión y procesamiento; el dataset conserva el producto de origen, pero no elimina esa diferencia.
+  \item \textbf{Periodo}: 2026 llega hasta el 12 de noviembre; las comparaciones anuales con 2026 son parciales.
+  \item \textbf{Sensores}: el dataset usa MODIS Collection 6.1 y VIIRS NOAA-20; no incorpora NOAA-21 ni Suomi NPP.
+  \item \textbf{Geolocalización}: la posición es el centro del píxel y puede tener incertidumbre, especialmente en incendios grandes.
+\end{itemize}
+
+\subsection{Limitaciones metodológicas}
+La asignación territorial usa límites provinciales de referencia 1:10m. Un punto cerca de un límite, de la costa o de una frontera puede quedar asignado a una provincia distinta de la que un analista elegiría. El cantón se asigna cuando la capa está disponible; si no, el filtro cantonal no se ofrece para ese registro.
+
+La regla horaria (UTC-5 continental y UTC-6 Galápagos) es correcta para la mayor parte del país, pero no modela cambios históricos de zona horaria ni horarios especiales. La fecha local se usa para el calendario y los eventos; la fecha UTC se conserva para auditoría.
+
+El agrupamiento ST-DBSCAN usa 2 km y 2 días. Esos parámetros son una decisión de diseño, no un resultado empírico: con otros valores, el número de eventos cambia. Las reglas de severidad (FRP y detección nocturna) son heurísticas auditables, pero no han sido validadas contra partes oficiales.
+
+La detección de anomalías compara con la misma fecha $\pm7$ días de años anteriores. Con solo cinco años de historia, la línea base es corta y puede ser inestable. Se exigen al menos 3 observaciones y 10 días de línea base, y se aplica FDR, pero eso reduce la sensibilidad a episodios en regiones con pocos datos.
+
+\subsection{Limitaciones del modelo}
+\begin{itemize}
+  \item La etiqueta es “detección futura en la celda”, no “incendio”. El modelo aprende el comportamiento de los sensores, no la ocurrencia de fuego.
+  \item El evento es raro: la tasa base es 0,62\,\% en $h=0$ y 3,64\,\% en $h=7$. Un PR-AUC de 0,15--0,32 refleja esa rareza.
+  \item Las bandas Bajo/Medio/Alto/Extremo son percentiles de validación; no son umbrales oficiales ni probabilidades absolutas de daño.
+  \item La partición es temporal, pero el clima y el uso del suelo cambian; el rendimiento puede degradarse fuera del periodo evaluado.
+  \item Las variables incluyen historial de detecciones; si la cobertura de FIRMS cambia, la importancia y la calibración pueden cambiar.
+  \item No se modela explícitamente la incertidumbre de los insumos (DEM, NDVI, clima) ni se propaga a la probabilidad final.
+  \item El modelo no se reentrena automáticamente; el reentrenamiento es un proceso manual documentado.
+\end{itemize}
+
+\subsection{Limitaciones del producto}
+La aplicación no tiene autenticación, perfiles de usuario ni notificaciones. No guarda vistas ni preferencias entre sesiones. No es una aplicación móvil ni una PWA con funcionamiento offline. Los mapas base requieren conexión a Internet y las teselas de Esri pueden tener límites de uso.
+
+En Render, el plan gratuito puede suspender el backend por inactividad; la primera consulta después de la pausa tarda en responder. El frontend es estático y sigue disponible, pero muestra estados de carga o error mientras el backend despierta. Para una operación continua se requeriría un plan pago o un servidor propio.
+
+La interfaz está en español y no ha sido sometida a una auditoría formal de accesibilidad con usuarios. Se usan etiquetas, contraste alto y navegación por teclado en los controles principales, pero quedan mejoras pendientes.
+
+\subsection{Consideraciones éticas y de comunicación}
+El riesgo principal de un sistema como FuegoClaro no es técnico, sino interpretativo. Un mapa con puntos rojos puede leerse como una lista de incendios confirmados; una banda “Extremo” puede leerse como una alerta oficial; un conteo alto puede leerse como más superficie quemada. El proyecto adopta cuatro reglas para reducir ese riesgo:
+\begin{enumerate}
+  \item \textbf{Advertencia permanente}: todas las vistas recuerdan que una detección no es un incendio confirmado.
+  \item \textbf{Lenguaje calibrado}: se habla de “detecciones”, “eventos” y “probabilidad”, no de “incendios” ni de “hectáreas”.
+  \item \textbf{Contexto obligatorio}: se muestran cobertura, días activos y confianza junto a los conteos.
+  \item \textbf{Derivación responsable}: ante un fuego observado, la interfaz recomienda contactar al 911 y a las autoridades, no actuar por cuenta propia.
+\end{enumerate}
+
+También es importante no estigmatizar a las comunidades rurales. Muchas detecciones corresponden a quemas agrícolas controladas o a prácticas de manejo del suelo. El sistema no atribuye intención ni responsabilidad; solo describe señal térmica observada.
+
+Galápagos merece una mención aparte: la actividad volcánica puede generar anomalías térmicas intensas. Excluirla de las alertas automáticas es una decisión de precaución, no una afirmación de que no pueda haber incendios en las islas.
+
+\subsection{Privacidad, licencias y uso responsable}
+FuegoClaro no recopila datos personales, no usa cookies de seguimiento y no requiere registro. El código se publica bajo licencia MIT. Los datos de NASA FIRMS se usan con atribución; las áreas protegidas del SNAP se usan como contexto y no como delimitación legal; los mapas base de Esri y OpenStreetMap se usan con sus atribuciones.
+
+La clave de FIRMS se mantiene en el backend y no se incluye en el frontend, en las capturas ni en este informe. El proyecto no es un producto oficial de NASA ni cuenta con su patrocinio. Cualquier uso operativo debe hacerse con las autoridades competentes y con validación de campo.
+
+% =====================================================================
+% 14. IMPACTO Y BENEFICIOS
+% =====================================================================
+\section{Impacto y beneficios}
+
+\subsection{Beneficios para la gestión de riesgo}
+FuegoClaro ofrece una vista común para priorizar la revisión de territorios y periodos. Un gestor puede identificar provincias con más detecciones, meses con repuntes, celdas con mayor probabilidad y áreas protegidas intersectadas por riesgo o por eventos. Esa información no reemplaza un parte de incendio, pero ayuda a decidir dónde mirar primero y qué comunicar.
+
+El cruce con el SNAP es especialmente útil: permite pasar de “hay riesgo en una celda” a “esa celda coincide con un área protegida”. La alerta resultante sigue siendo exploratoria, pero incorpora contexto ambiental y facilita la conversación con guardaparques y técnicos.
+
+\subsection{Beneficios para investigación y educación}
+El dataset canónico, el manifiesto y los scripts permiten reproducir las cifras y reutilizar la base en análisis posteriores. Un investigador puede descargar el CSV, filtrar por sensor y periodo, y comparar con sus propios datos. Un docente puede usar la interfaz para explicar resolución espacial, cobertura, confianza y diferencias entre sensores con un caso real.
+
+La página de metodología cumple una función pedagógica: muestra la cadena completa, los comandos y los límites. Esa transparencia es poco común en visualizaciones de datos satelitales y reduce la brecha entre el producto y su interpretación.
+
+\subsection{Beneficios para la transparencia}
+Cada cifra puede rastrearse hasta el manifiesto, el endpoint o el artefacto correspondiente. El sistema conserva la procedencia por registro, el producto de origen y la confianza nativa. Esa trazabilidad permite auditar resultados y detectar cambios entre versiones.
+
+La publicación del código bajo licencia MIT y de la documentación en el repositorio facilita la revisión externa. El proyecto no oculta que la validación de campo está pendiente; lo declara como limitación.
+
+\subsection{Contribución potencial a los Objetivos de Desarrollo Sostenible}
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}L{4.6cm}L{10.4cm}@{}}
+\toprule
+\textbf{ODS} & \textbf{Contribución potencial} \\
+\midrule
+ODS 13: Acción por el clima & Monitoreo de focos de calor y apoyo a la priorización de respuesta. \\
+ODS 15: Vida de ecosistemas terrestres & Cruce con áreas protegidas y visibilidad de actividad térmica en territorios sensibles. \\
+ODS 11: Ciudades y comunidades sostenibles & Información para comunicación de riesgo y prevención en territorios poblados. \\
+ODS 9: Industria, innovación e infraestructura & Cadena reproducible de datos abiertos, API y visualización. \\
+ODS 17: Alianzas para lograr los objetivos & Uso de datos públicos de NASA y articulación con fuentes nacionales. \\
+\bottomrule
+\end{tabularx}
+\caption{Contribución potencial a los ODS. No se midió impacto; se describen alineaciones.}
+\label{tab:ods}
+\end{table}
+
+\subsection{Escalabilidad y replicabilidad}
+La arquitectura es replicable en otros países o regiones: basta cambiar el \emph{bounding box}, las capas territoriales y la clave de FIRMS. El backend no depende de una base de datos y el frontend es estático, lo que reduce el costo de despliegue. El dataset de riesgo es resumible y el modelo se entrena por horizonte, de modo que se puede actualizar sin rehacer toda la cadena.
+
+La escalabilidad tiene límites: el dataset se carga en memoria y el modelo se entrena en un equipo de desarrollo, no en un clúster. Para una operación nacional continua se requeriría automatizar la ingesta, monitorear la deriva del modelo y contar con almacenamiento y cómputo dedicados.
+
+\subsection{Beneficios medibles y no medibles}
+No se realizó una evaluación de impacto social ni económica. Los beneficios descritos son potenciales y se apoyan en la funcionalidad implementada, no en una medición de resultados. Los beneficios verificables son técnicos: 116\,729 registros armonizados, 21 endpoints, cinco vistas, 38 pruebas, un modelo calibrado y una cadena reproducible.
+
+% =====================================================================
+% 15. TRABAJO FUTURO Y RECOMENDACIONES
+% =====================================================================
+\section{Trabajo futuro y recomendaciones}
+
+\subsection{Validación externa y área quemada}
+La prioridad científica es cruzar las detecciones con registros oficiales de incendios y con productos de área quemada. Ese cruce permitiría estimar cuántas detecciones corresponden a incendios confirmados, cuántas a quemas agrícolas y cuántas a falsos positivos. También permitiría evaluar si las alertas rojas y las bandas de riesgo tienen valor operativo.
+
+Los productos candidatos son MCD64A1 (MODIS) y los productos de área quemada de VIIRS, además de los registros de los organismos de gestión de riesgo. El cruce debe hacerse con cuidado: el área quemada se mide después del fuego y las detecciones se observan durante el evento; una comparación directa requiere ventanas temporales y tolerancias espaciales explícitas.
+
+\subsection{Mejoras en datos e ingesta}
+\begin{itemize}
+  \item incorporar NOAA-21 y Suomi NPP para ampliar la constelación VIIRS;
+  \item añadir productos de temperatura de brillo y calidad por píxel cuando estén disponibles;
+  \item automatizar la ingesta con un planificador y alertas ante fallos;
+  \item conservar series históricas de productos SP y NRT por separado para analizar cambios de versión;
+  \item integrar datos de uso del suelo, combustible y áreas quemadas previas;
+  \item documentar la incertidumbre de geolocalización por sensor.
+\end{itemize}
+
+\subsection{Mejoras en el modelo}
+\begin{itemize}
+  \item incorporar pronóstico meteorológico además del clima histórico;
+  \item evaluar modelos espaciotemporales que exploten la dependencia entre celdas vecinas;
+  \item medir deriva y recalibrar con ventanas móviles;
+  \item comparar con modelos de \emph{gradient boosting} más profundos y con redes temporales;
+  \item analizar la importancia con SHAP y con permutación por bloques temporales;
+  \item convertir las bandas relativas en umbrales operativos acordados con usuarios;
+  \item evaluar el costo de falsos positivos y falsos negativos en la priorización.
+\end{itemize}
+
+\subsection{Mejoras en el producto}
+\begin{itemize}
+  \item autenticación y vistas guardadas por usuario;
+  \item notificaciones configurables para provincias, cantones o áreas protegidas;
+  \item versión en inglés para el contexto internacional de NASA Space Apps;
+  \item auditoría de accesibilidad con usuarios y pruebas en lectores de pantalla;
+  \item aplicación móvil o PWA con caché de la última consulta;
+  \item panel de administración para ingesta, reentrenamiento y estado de artefactos;
+  \item pruebas end-to-end del frontend y monitoreo de disponibilidad.
+\end{itemize}
+
+\subsection{Sostenibilidad y gobernanza}
+El proyecto puede sostenerse con bajo costo porque usa datos abiertos, código abierto y un backend sin base de datos. Para una operación continua se recomienda:
+\begin{enumerate}
+  \item acordar una fuente de financiamiento para el alojamiento;
+  \item definir un responsable de actualización de datos y otro de modelo;
+  \item establecer un calendario de reentrenamiento y revisión de métricas;
+  \item documentar cambios de versión y mantener el manifiesto;
+  \item acordar con autoridades el uso y la comunicación de las alertas;
+  \item revisar periódicamente los límites y las advertencias.
+\end{enumerate}
+
+\subsection{Recomendaciones para usuarios}
+\begin{itemize}
+  \item \textbf{Lee la metodología antes de comparar}: los conteos MODIS y VIIRS no son equivalentes.
+  \item \textbf{Usa la confianza como contexto}: una detección de baja confianza no es un incendio confirmado.
+  \item \textbf{No sumes sensores}: un total conjunto no representa “más incendios”.
+  \item \textbf{Revisa la cobertura}: un sensor con más días activos puede tener más detecciones.
+  \item \textbf{No interpretes Galápagos como incendios}: la actividad volcánica produce anomalías térmicas.
+  \item \textbf{Ante un fuego observado, contacta al 911}: la aplicación no es un servicio de emergencia.
+  \item \textbf{Cita la fuente}: NASA FIRMS, FuegoClaro y la fecha de consulta.
+\end{itemize}
+
+% =====================================================================
+% 16. GESTIÓN DEL PROYECTO Y EQUIPO
+% =====================================================================
+\section{Gestión del proyecto y equipo}
+
+\subsection{Equipo}
+El equipo SputinkSP está conformado por Juan Diego Quimbiulco, Erick Obando, Gabriel López, Marcelo, Mateo y Alexander. El repositorio no registra los apellidos de Marcelo, Mateo y Alexander; este informe los menciona con el nombre disponible y no inventa datos faltantes.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}L{5.2cm}L{9.8cm}@{}}
+\toprule
+\textbf{Integrante} & \textbf{Registro disponible} \\
+\midrule
+Juan Diego Quimbiulco & Nombre completo en el repositorio. \\
+Erick Obando & Nombre completo en el repositorio. \\
+Gabriel López & Nombre completo en el repositorio. \\
+Marcelo & Solo nombre; apellido no registrado. \\
+Mateo & Solo nombre; apellido no registrado. \\
+Alexander & Solo nombre; apellido no registrado. \\
+\bottomrule
+\end{tabularx}
+\caption{Integrantes del equipo SputinkSP.}
+\label{tab:equipo}
+\end{table}
+
+\subsection{Áreas de trabajo}
+El proyecto cubrió seis áreas: ingeniería de datos (ingesta, normalización, validación), backend (API, servicios, dominio), frontend (interfaz, mapa, gráficos), aprendizaje automático (dataset, entrenamiento, inferencia), análisis y documentación (métricas, metodología, informe) y calidad y despliegue (pruebas, Docker, CI/CD). El repositorio no documenta una asignación formal de roles por persona; se describen las áreas efectivamente cubiertas para no atribuir responsabilidades que no estén registradas.
+
+\subsection{Fases del proyecto}
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}L{4.4cm}L{6.4cm}L{4.2cm}@{}}
+\toprule
+\textbf{Fase} & \textbf{Evidencia} & \textbf{Producto} \\
+\midrule
+Exploración y fuentes & Productos FIRMS, bbox y periodo definidos. & Diseño de ingesta. \\
+Ingesta y armonización & 178\,121 registros descargados; 116\,729 publicados. & CSV y manifiesto. \\
+Análisis y API & Endpoints de estadísticas, comparación, anomalías y eventos. & API v1. \\
+Frontend & Dashboard, mapa, calendario, comparador y metodología. & Aplicación web. \\
+Riesgo y alertas & Dataset de 3\,671\,282 filas; 8 modelos; 189 alertas. & Artefactos y capas. \\
+Documentación y calidad & 38 pruebas, CI, Docker e informe. & Release v1.0.0. \\
+\bottomrule
+\end{tabularx}
+\caption{Fases del proyecto y evidencia asociada.}
+\label{tab:fases}
+\end{table}
+
+Las fases no fueron estrictamente secuenciales: la interfaz y la API evolucionaron juntas, y el modelo de riesgo se incorporó después de la primera versión del mapa. El repositorio conserva el historial de cambios y las fusiones de ramas de trabajo.
+
+\subsection{Colaboración y control de versiones}
+El equipo usó Git y GitHub con ramas de trabajo y fusiones mediante \emph{pull request}. La rama principal concentra las versiones estables y el flujo de integración continua se activa en cada cambio. Los mensajes de confirmación siguen, en su mayoría, el formato de \emph{commits} convencionales (\texttt{feat}, \texttt{fix}, \texttt{docs}, \texttt{chore}).
+
+La documentación se mantiene en \texttt{docs/} y el README raíz resume el proyecto, los enlaces de despliegue y las instrucciones de ejecución. Este informe se agregó como documento independiente en \texttt{docs/informe/}.
+
+\subsection{Recursos, costos y dependencias}
+El proyecto usa datos abiertos y herramientas de código abierto. Los costos principales son el alojamiento y el tiempo de cómputo para entrenar el modelo. En el despliegue de demostración se usó el plan gratuito de Render, que puede suspender el backend por inactividad. El resto de dependencias son bibliotecas de Python y Node, y servicios de mapas base con atribución.
+
+Las dependencias externas críticas son NASA FIRMS (datos y cuota), Open-Meteo (clima), AppEEARS (NDVI), Natural Earth (límites) y SNAP (áreas protegidas). Si una de ellas falla, la cadena de datos se detiene o se ejecuta con la caché disponible; el sistema no inventa los valores faltantes.
+
+\subsection{Riesgos y mitigación}
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}L{4.8cm}L{6.0cm}L{4.2cm}@{}}
+\toprule
+\textbf{Riesgo} & \textbf{Impacto} & \textbf{Mitigación} \\
+\midrule
+Cuota o clave de FIRMS & Ingesta detenida. & Reintentos, pausas y fallo estricto. \\
+Clave expuesta & Uso no autorizado. & Variable de entorno en backend; no se envía al frontend. \\
+Dataset parcial & Cifras engañosas. & Abortar y conservar la versión anterior. \\
+Backend suspendido & Frontend sin datos. & Plan pago o despliegue local con Docker. \\
+Deriva del modelo & Métricas obsoletas. & Reentrenamiento y revisión periódica. \\
+Mala interpretación & Alarmismo o confianza excesiva. & Avisos, lenguaje calibrado y metodología. \\
+Dependencia de teselas & Mapa incompleto. & Mapas base alternativos y atribución. \\
+\bottomrule
+\end{tabularx}
+\caption{Riesgos identificados y medidas de mitigación.}
+\label{tab:riesgos}
+\end{table}
+
+% =====================================================================
+% 17. CONCLUSIONES
+% =====================================================================
+\section{Conclusiones}
+
+\subsection{Cumplimiento de los objetivos}
+El objetivo general se cumplió con límites explícitos. FuegoClaro armoniza \Ntotal{} detecciones de MODIS y VIIRS en un esquema canónico, las publica mediante una API y una interfaz web, genera análisis espaciales y temporales, agrupa eventos, detecta anomalías, estima riesgo y cruza el resultado con áreas protegidas. La validación de campo y el cruce con incendios confirmados quedaron fuera del alcance y se documentan como pendientes.
+
+Los cinco objetivos específicos se evaluaron en la Tabla~\ref{tab:objetivos}. La ingesta, el análisis de sensores, la armonización y la plataforma se completaron. La validación se cumplió en el plano interno (integridad, pruebas, métricas) y quedó parcial en el plano externo (contraste con registros oficiales).
+
+\subsection{Aportes principales}
+\begin{enumerate}
+  \item \textbf{Un dataset canónico trazable}: \Ntotal{} detecciones, 24 provincias, 4 regiones, confianza original conservada y manifiesto con hashes.
+  \item \textbf{Una aplicación web funcional}: cinco vistas con filtros sincronizados en la URL, mapa multicapa, telemetría de sensores y advertencias visibles.
+  \item \textbf{Una comparación honesta}: el comparador muestra conteos, cobertura, días activos y confianza, y advierte que los sensores no son equivalentes.
+  \item \textbf{Analítica reproducible}: eventos ST-DBSCAN, anomalías con FDR, celdas de riesgo calibradas y alertas ambientales con reglas explícitas.
+  \item \textbf{Un modelo evaluado}: ocho horizontes, partición temporal, calibración isotónica y comparación con tres baselines.
+  \item \textbf{Documentación y pruebas}: 38 pruebas, CI, Docker, metodología y este informe.
+\end{enumerate}
+
+\subsection{Respuesta a la pregunta de investigación}
+La pregunta central era cómo armonizar MODIS y VIIRS en una aplicación web que permita estudiar patrones y periodos críticos sin ocultar las diferencias entre sensores ni sugerir que una detección es un incendio confirmado. La respuesta de FuegoClaro es una armonización de esquema, tiempo, territorio y calidad, no una fusión física de píxeles. El sistema conserva la confianza nativa, declara la cobertura, separa la cuadrícula de riesgo de los conteos y acompaña cada vista con advertencias.
+
+Esa respuesta no elimina la incertidumbre; la hace visible. El usuario puede comparar sensores con el mismo periodo y territorio, pero no puede concluir que un sensor detecta “más incendios” ni que un conteo equivale a superficie quemada. La aplicación convierte una limitación científica en una decisión de diseño.
+
+\subsection{Principales hallazgos}
+En la ventana por defecto se observaron \Nventana{} detecciones en 351 días, con una razón VIIRS/MODIS de 5,59 y una diferencia de cobertura de 93,42\,\% frente a 71,78\,\%. La Costa concentró 52,71\,\% de las detecciones y Manabí fue la provincia con más registros. Diciembre de 2025 fue el mes de mayor actividad y abril de 2026 registró la anomalía más extrema (32 detecciones frente a una media de 0,53 en Costa para VIIRS).
+
+El modelo alcanzó ROC-AUC de 0,9128 en $h=0$ y 0,8825 en $h=7$, con Brier de 0,0056 y 0,0292. Esas métricas indican buena discriminación y calibración, pero el PR-AUC de 0,1504 y 0,3177 recuerda que el evento es raro y que la probabilidad absoluta de acierto es limitada. Las bandas de riesgo deben usarse para priorizar, no para confirmar.
+
+\subsection{Limitaciones y trabajo pendiente}
+La limitación principal es la ausencia de validación externa con incendios confirmados y área quemada. También faltan datos de NOAA-21 y Suomi NPP, una auditoría de accesibilidad, notificaciones y una operación continua sin suspensión del backend. El modelo requiere reentrenamiento y monitoreo de deriva. Estas limitaciones no invalidan los resultados, pero acotan su alcance.
+
+\subsection{Reflexión final}
+FuegoClaro demuestra que es posible construir una herramienta útil con datos abiertos, decisiones explícitas y límites visibles. Su mayor aporte no es un número, sino una forma de leer los números: una detección no es un incendio, más detecciones no son más superficie quemada y MODIS y VIIRS no son intercambiables. Si esa idea queda clara en quien usa la aplicación, el proyecto habrá cumplido su propósito.
+
+% =====================================================================
+% 18. REFERENCIAS
+% =====================================================================
+\section{Referencias bibliográficas}
+\label{sec:referencias}
+
+\begin{thebibliography}{99}
+\small
+
+\bibitem{firms}
+NASA. \emph{Fire Information for Resource Management System (FIRMS)}. \url{https://firms.modaps.eosdis.nasa.gov/}. Consulta: noviembre de 2026.
+
+\bibitem{firmsapi}
+NASA. \emph{FIRMS Area API}. \url{https://firms.modaps.eosdis.nasa.gov/api/area/}. Consulta: noviembre de 2026.
+
+\bibitem{giglio2016}
+Giglio, L., Schroeder, W. y Justice, C. O. (2016). The Collection 6 MODIS active fire detection algorithm and fire products. \emph{Remote Sensing of Environment}, 178, 31--41.
+
+\bibitem{giglio2018}
+Giglio, L., Boschetti, L., Roy, D. P., Humber, M. L. y Justice, C. O. (2018). The Collection 6 MODIS burned area mapping algorithm and product. \emph{Remote Sensing of Environment}, 217, 72--85.
+
+\bibitem{schroeder2014}
+Schroeder, W., Oliva, P., Giglio, L. y Csiszar, I. A. (2014). The New VIIRS 375 m active fire detection data product: Algorithm description and initial assessment. \emph{Remote Sensing of Environment}, 143, 85--96.
+
+\bibitem{spaceapps}
+NASA. \emph{NASA International Space Apps Challenge}. \url{https://www.spaceappschallenge.org/}. Consulta: noviembre de 2026.
+
+\bibitem{earthdata}
+NASA. \emph{Earthdata}. \url{https://www.earthdata.nasa.gov/}. Consulta: noviembre de 2026.
+
+\bibitem{appeears}
+NASA. \emph{AppEEARS}. \url{https://appeears.earthdatacloud.nasa.gov/}. Consulta: noviembre de 2026.
+
+\bibitem{openmeteo}
+Open-Meteo. \emph{Free Weather API}. \url{https://open-meteo.com/}. Consulta: noviembre de 2026.
+
+\bibitem{naturalearth}
+Natural Earth. \emph{Free vector and raster map data}. \url{https://www.naturalearthdata.com/}. Consulta: noviembre de 2026.
+
+\bibitem{snap}
+Ministerio del Ambiente, Agua y Transición Ecológica del Ecuador. \emph{Sistema Nacional de Áreas Protegidas (SNAP)}. \url{https://www.ambiente.gob.ec/}. Consulta: noviembre de 2026.
+
+\bibitem{birant2007}
+Birant, D. y Kut, A. (2007). ST-DBSCAN: An algorithm for clustering spatial--temporal data. \emph{Data \& Knowledge Engineering}, 60(1), 208--221.
+
+\bibitem{benjamini1995}
+Benjamini, Y. y Hochberg, Y. (1995). Controlling the false discovery rate: A practical and powerful approach to multiple testing. \emph{Journal of the Royal Statistical Society: Series B}, 57(1), 289--300.
+
+\bibitem{friedman2001}
+Friedman, J. H. (2001). Greedy function approximation: A gradient boosting machine. \emph{The Annals of Statistics}, 29(5), 1189--1232.
+
+\bibitem{sklearn}
+Pedregosa, F. et al. (2011). Scikit-learn: Machine learning in Python. \emph{Journal of Machine Learning Research}, 12, 2825--2830.
+
+\bibitem{fastapi}
+Ramírez, S. \emph{FastAPI}. \url{https://fastapi.tiangolo.com/}. Consulta: noviembre de 2026.
+
+\bibitem{react}
+Meta. \emph{React}. \url{https://react.dev/}. Consulta: noviembre de 2026.
+
+\bibitem{leaflet}
+Agafonkin, V. \emph{Leaflet}. \url{https://leafletjs.com/}. Consulta: noviembre de 2026.
+
+\bibitem{render}
+Render. \emph{Cloud Application Platform}. \url{https://render.com/}. Consulta: noviembre de 2026.
+
+\bibitem{ods}
+Naciones Unidas. \emph{Objetivos de Desarrollo Sostenible}. \url{https://sdgs.un.org/goals}. Consulta: noviembre de 2026.
+
+\end{thebibliography}
+
+% =====================================================================
+% ANEXOS
+% =====================================================================
+\appendix
+\renewcommand{\thesection}{\Alph{section}}
+\titleformat{\section}{\Large\bfseries\color{nasa}}{Anexo \thesection}{0.65em}{}
+
+\section{Arquitectura detallada}
+\label{anexo:arquitectura}
+
+\subsection{Vista de capas}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=0.5cm,>=Latex,font=\small]
+\node[cajanasa,text width=15.2cm,minimum height=1.05cm] (ui) {\textbf{Presentación} · React 19 + TypeScript + Vite · Dashboard · Mapa · Calendario · Comparador · Metodología};
+\node[caja,text width=15.2cm,minimum height=1.05cm,below=of ui] (api) {\textbf{API} · FastAPI · 21 endpoints · filtros comunes · paginación · exportación CSV · contrato de errores};
+\node[caja,text width=7.2cm,minimum height=1.55cm,below=0.55cm of api.south west,anchor=north west] (svc) {\textbf{Servicios}\\data\_\allowbreak{}store · riesgo · eventos · alertas · SNAP};
+\node[caja,text width=7.2cm,minimum height=1.55cm,below=0.55cm of api.south east,anchor=north east] (dom) {\textbf{Dominio puro}\\agregación · comparación · anomalías · evidencia};
+\node[cajaember,text width=15.2cm,minimum height=1.05cm,below=0.55cm of svc.south west,anchor=north west] (data) {\textbf{Datos publicados} · detections.csv · manifest.json · GeoJSON · Parquet · Joblib · artefactos de riesgo};
+\node[caja,text width=15.2cm,minimum height=1.05cm,below=0.55cm of data] (ext) {\textbf{Fuentes externas} · NASA FIRMS · AppEEARS · Open-Meteo · Natural Earth · SNAP};
+\draw[flecha] (ext) -- (data);
+\draw[flecha] (data) -- (svc);
+\draw[flecha] (data) -- (dom);
+\draw[flecha] (svc) -- (api);
+\draw[flecha] (dom) -- (api);
+\draw[flecha] (api) -- (ui);
+\end{tikzpicture}
+\caption{Arquitectura por capas. Las fuentes externas alimentan la cadena de preparación; la API no consulta FIRMS en tiempo de petición.}
+\label{fig:arquitectura-detalle}
+\end{figure}
+
+\subsection{Módulos y responsabilidades}
+\begin{table}[H]
+\centering
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}L{6.9cm}L{8.1cm}@{}}
+\toprule
+\textbf{Módulo} & \textbf{Responsabilidad} \\
+\midrule
+\texttt{app/main.py} & Creación de la aplicación, ciclo de vida, CORS y manejo global de errores. \\
+\texttt{app/api/v1/} & Rutas, parámetros, paginación y serialización de respuestas. \\
+\texttt{app/services/data\_\allowbreak{}store.py} & Carga del CSV y del manifiesto, filtros y modo real/muestra/vacío. \\
+\texttt{app/services/susceptibility\_\allowbreak{}service.py} & Lectura de artefactos de riesgo e inferencia puntual. \\
+\texttt{app/services/environmental\_\allowbreak{}alerts\_\allowbreak{}service.py} & Cruce de riesgo y eventos con áreas SNAP. \\
+\texttt{app/services/fire\_\allowbreak{}events\_\allowbreak{}service.py} & Ejecución y caché de eventos espaciotemporales. \\
+\texttt{app/services/protected\_\allowbreak{}areas\_\allowbreak{}service.py} & Normalización de áreas protegidas. \\
+\texttt{app/domain/aggregation.py} & Totales, series, calendario y distribuciones. \\
+\texttt{app/domain/comparison.py} & Comparación MODIS/VIIRS con el mismo periodo. \\
+\texttt{app/domain/anomalies.py} & z-score, p-valor y control FDR. \\
+\texttt{app/domain/fire\_\allowbreak{}events.py} & ST-DBSCAN, severidad y geometrías. \\
+\texttt{app/domain/normalization.py} & Esquema canónico, confianza y hora local. \\
+\texttt{app/domain/validation.py} & Reglas de descarte y validación. \\
+\texttt{app/ml/dataset.py} & Panel celda-día y etiquetas futuras. \\
+\texttt{app/ml/features.py} & Variables históricas, climáticas, topográficas y de vegetación. \\
+\texttt{app/ml/training.py} & Entrenamiento, calibración y evaluación por horizonte. \\
+\texttt{app/ml/inference.py} & Predicción puntual y por lote. \\
+\texttt{app/core/config.py} & Configuración y lectura de \texttt{backend/.env}. \\
+\bottomrule
+\end{tabularx}
+\caption{Módulos principales del backend.}
+\label{tab:modulos-backend}
+\end{table}
+
+\subsection{Flujo de una consulta}
+\begin{enumerate}
+  \item El usuario ajusta un filtro en la interfaz.
+  \item \texttt{FiltersContext} actualiza la URL con \texttt{useSearchParams}.
+  \item El hook de datos llama a \texttt{services/api.ts} con los parámetros vigentes.
+  \item FastAPI valida los parámetros y los traduce a un filtro de dominio.
+  \item \texttt{data\_\allowbreak{}store} aplica el filtro sobre el DataFrame en memoria.
+  \item La capa de dominio calcula la respuesta (totales, serie, comparación, anomalías o eventos).
+  \item La respuesta JSON se serializa y se devuelve al frontend.
+  \item React renderiza tarjetas, gráficos o marcadores; si no hay datos, muestra un estado vacío explícito.
+\end{enumerate}
+
+El dataset se carga una vez al iniciar. Los artefactos de riesgo se leen del disco y se mantienen en caché; si el artefacto no existe, \texttt{/susceptibility} responde 200 con el módulo en estado \texttt{pending} y una colección vacía, en lugar de fallar.
+
+\subsection{Topología de despliegue}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=0.7cm,>=Latex,font=\small]
+\node[cajanasa,text width=3.4cm] (browser) {Navegador\\usuario};
+\node[caja,text width=4.2cm,right=1.1cm of browser] (web) {Frontend estático\\Nginx / Render\\\texttt{VITE\_\allowbreak{}API\_\allowbreak{}BASE\_\allowbreak{}URL}};
+\node[cajaember,text width=4.2cm,right=1.1cm of web] (api) {Backend FastAPI\\Docker · Uvicorn\\\texttt{/api/v1}};
+\node[caja,text width=3.6cm,below=1.0cm of api] (vol) {Volumen\\\texttt{./data}};
+\node[caja,text width=3.8cm,below=1.0cm of web] (risk) {risk-refresh\\cada 86\,400 s};
+\node[caja,text width=3.8cm,left=1.1cm of risk] (ext) {FIRMS\\Open-Meteo\\AppEEARS};
+\draw[flecha] (browser) -- (web);
+\draw[flecha] (web) -- (api);
+\draw[flecha] (api) -- (vol);
+\draw[flecha] (risk) -- (vol);
+\draw[flecha] (ext) -- (risk);
+\end{tikzpicture}
+\caption{Topología de despliegue. El frontend y el backend pueden vivir en hosts distintos; el volumen de datos es compartido por el backend y el planificador.}
+\label{fig:despliegue}
+\end{figure}
+
+\subsection{Modelo de datos}
+El dataset canónico es una tabla plana con una fila por detección. Las claves de análisis son \texttt{id}, \texttt{acquired\_\allowbreak{}at\_\allowbreak{}utc}, \texttt{acq\_\allowbreak{}date\_\allowbreak{}local}, \texttt{sensor}, \texttt{source\_\allowbreak{}product}, \texttt{province\_\allowbreak{}id}, \texttt{canton\_\allowbreak{}id} y \texttt{region\_\allowbreak{}id}. Los campos físicos (\texttt{frp}, \texttt{brightness}, \texttt{scan}, \texttt{track}) se conservan con sus unidades originales. Los campos de confianza se conservan en tres formas: valor original, categoría normalizada y score numérico solo cuando existe.
+
+El panel de riesgo tiene una fila por celda y fecha, con variables históricas, meteorológicas, topográficas y de vegetación, y etiquetas para cada horizonte. La celda se identifica por una clave espacial de $0{,}1^\circ$; el horizonte se codifica en las columnas de etiqueta. El modelo se serializa con Joblib y las métricas con JSON.
+
+% =====================================================================
+\section{Pipeline y reproducción}
+\label{anexo:pipeline}
+
+\subsection{Requisitos}
+\begin{itemize}
+  \item Python 3.12 y Node 20 o superior.
+  \item Docker y Docker Compose para la ejecución reproducible.
+  \item Clave de NASA FIRMS para la ingesta.
+  \item Credenciales de Earthdata para NDVI (opcional; el dataset puede construirse sin NDVI).
+  \item Conexión a Internet para FIRMS, Open-Meteo, AppEEARS y teselas de mapa.
+\end{itemize}
+
+\subsection{Ejecución local}
+\begin{lstlisting}[language=bash]
+# 1. Dependencias del backend
+python -m venv backend/.venv
+backend/.venv/bin/pip install -r backend/requirements.txt \
+  -r backend/requirements-dev.txt
+
+# 2. Pruebas
+backend/.venv/bin/python -m pytest -q
+
+# 3. API
+cd backend
+.venv/bin/uvicorn app.main:app --reload --port 8000
+
+# 4. Frontend (otra terminal)
+cd frontend
+npm install
+npm run dev
+\end{lstlisting}
+
+En Windows, las rutas del entorno virtual son \texttt{backend\textbackslash.venv\textbackslash Scripts\textbackslash python.exe}. El frontend llama a \url{http://localhost:8000/api/v1} si no se define \texttt{VITE\_\allowbreak{}API\_\allowbreak{}BASE\_\allowbreak{}URL}.
+
+\subsection{Ejecución con Docker}
+\begin{lstlisting}[language=bash]
+cd Hackaton
+docker compose up -d --build
+docker compose ps
+docker compose logs -f backend
+
+# Pruebas dentro del contenedor
+docker compose run --rm backend python -m pytest -q
+
+# Puertos alternativos
+BACKEND_PORT=8010 FRONTEND_PORT=5180 docker compose up -d --build
+\end{lstlisting}
+
+El servicio \texttt{backend} monta \texttt{./data} como volumen. El servicio \texttt{frontend} sirve el build con Nginx y reenvía \texttt{/api/v1} al backend. El servicio \texttt{risk-refresh} ejecuta el script \texttt{susceptibility\_scheduler.py}.
+
+\subsection{Variables de entorno}
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}L{6.0cm}L{3.2cm}L{5.8cm}@{}}
+\toprule
+\textbf{Variable} & \textbf{Dónde} & \textbf{Uso} \\
+\midrule
+\texttt{FIRMS\_\allowbreak{}MAP\_\allowbreak{}KEY} & Backend & Clave de la API Area de FIRMS. \\
+\texttt{DATA\_\allowbreak{}DIR} & Backend & Ruta del dataset publicado. \\
+\texttt{CORS\_\allowbreak{}ORIGINS} & Backend & Orígenes permitidos en desarrollo. \\
+\texttt{EARTHDATA\_\allowbreak{}TOKEN} & Backend & Token para AppEEARS. \\
+\texttt{EARTHDATA\_\allowbreak{}USER} / \texttt{PASSWORD} & Backend & Alternativa de autenticación. \\
+\texttt{SUSCEPTIBILITY\_\allowbreak{}REFRESH\_\allowbreak{}SECONDS} & Backend & Periodicidad del planificador (86\,400 s). \\
+\texttt{SUSCEPTIBILITY\_\allowbreak{}HORIZONS} & Backend & Horizontes publicados (0,1,3,7). \\
+\texttt{VITE\_\allowbreak{}API\_\allowbreak{}BASE\_\allowbreak{}URL} & Frontend & URL de la API en el build. \\
+\bottomrule
+\end{tabularx}
+\caption{Variables de entorno documentadas. La clave de FIRMS nunca se expone al frontend.}
+\label{tab:env}
+\end{table}
+
+\subsection{Ingesta y construcción del dataset}
+\begin{lstlisting}[language=bash]
+# Ingesta FIRMS (requiere FIRMS_MAP_KEY en backend/.env)
+backend/.venv/bin/python scripts/ingest_firms.py \
+  --start 2022-01-01 --end 2026-11-12 --keep-raw
+
+# Verificación de integridad
+backend/.venv/bin/python scripts/check_dataset.py
+
+# Capas territoriales
+backend/.venv/bin/python scripts/build_regions.py
+\end{lstlisting}
+
+La ingesta se ejecuta por bloques de cinco días y falla si la API rechaza la clave o la cuota. El manifiesto se escribe junto al CSV y conserva la versión, la fecha, los conteos y las transformaciones.
+
+\subsection{Dataset de riesgo y modelo}
+\begin{lstlisting}[language=bash]
+# Panel celda-día (resumible; usa cache en data/cache)
+backend/.venv/bin/python scripts/build_fire_risk_dataset.py \
+  --start 2022-01-01 --end 2026-11-12 --grid 0.1
+
+# Prueba de humo sin red
+backend/.venv/bin/python scripts/build_fire_risk_dataset.py \
+  --limit-cells 100 --skip-weather --skip-dem --skip-ndvi
+
+# Entrenamiento por horizonte
+backend/.venv/bin/python scripts/train_fire_risk_model.py \
+  --dataset data/processed/ml/fire_risk_dataset.parquet \
+  --horizons 0,1,2,3,4,5,6,7
+
+# Capas de susceptibilidad
+backend/.venv/bin/python scripts/build_susceptibility_map.py \
+  --horizons 0,1,3,7
+
+# Inferencia puntual
+backend/.venv/bin/python scripts/predict_fire_risk.py \
+  --lat -1.5 --lon -78.5 --date 2026-11-15 --window-days 7
+\end{lstlisting}
+
+\subsection{Verificación}
+\begin{enumerate}
+  \item \texttt{/health} debe responder 200 y modo \texttt{real}.
+  \item \texttt{/stats/summary} debe devolver \Nventana{} para la ventana por defecto.
+  \item \texttt{/comparison} debe devolver 14\,898 VIIRS y 2\,664 MODIS.
+  \item \texttt{/susceptibility} debe devolver \Nceldas{} celdas.
+  \item \texttt{/environmental-alerts} debe devolver \Nalertas{} alertas.
+  \item \texttt{npm run build} debe completar sin errores.
+  \item \texttt{pytest -q} debe reportar 38 pruebas aprobadas.
+\end{enumerate}
+
+\subsection{Solución de problemas}
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}L{4.8cm}L{5.6cm}L{4.6cm}@{}}
+\toprule
+\textbf{Síntoma} & \textbf{Causa probable} & \textbf{Solución} \\
+\midrule
+\texttt{/health} en modo vacío & No hay CSV ni muestra. & Ejecutar ingesta o revisar \texttt{data/}. \\
+Backend no responde & Suspensión de Render o proceso caído. & Esperar, reiniciar o usar Docker local. \\
+Mapa sin teselas & Sin Internet o límite de Esri. & Revisar red y atribución. \\
+Gráficos vacíos & Consulta lenta o error de API. & Revisar consola y \texttt{/health}. \\
+Ingesta abortada & Cuota o clave inválida. & Revisar clave y reintentar. \\
+Prueba ML fallida en Windows & Bloqueo de \texttt{pyarrow.\_\allowbreak{}csv}. & Usar Docker. \\
+\bottomrule
+\end{tabularx}
+\caption{Problemas frecuentes y soluciones.}
+\label{tab:troubleshooting}
+\end{table}
+
+% =====================================================================
+\section{Capturas de la interfaz}
+\label{anexo:capturas}
+\markright{Anexo C · Capturas de la interfaz}
+
+Las capturas se tomaron el 15 de noviembre de 2026 sobre la aplicación en ejecución (\texttt{http://localhost:5173}) con datos reales y la ventana por defecto 2025-11-13 a 2026-11-12. No se editaron cifras ni se ocultaron advertencias.
+
+\clearpage
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=0.80\textheight,keepaspectratio]{capturas/dashboard.png}
+\caption{Dashboard principal. KPIs de detecciones, balance VIIRS/MODIS, FRP y alta confiabilidad; serie mensual por sensor; distribución de confianza, regiones naturales, provincias con más registros y telemetría reciente.}
+\label{fig:dashboard}
+\end{figure}
+
+\clearpage
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=0.80\textheight,keepaspectratio]{capturas/mapa_actual.png}
+\caption{Mapa interactivo con detecciones agrupadas, capas de riesgo, áreas protegidas del SNAP y alertas ambientales. El mapa base Esri y los controles de capas se muestran en la interfaz actual.}
+\label{fig:mapa}
+\end{figure}
+
+\clearpage
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=0.80\textheight,keepaspectratio]{capturas/calendario.png}
+\caption{Calendario de noviembre de 2026. Intensidad relativa por día, con desglose por sensor y detalle del día seleccionado; la ventana llega hasta el 12 de noviembre.}
+\label{fig:calendario}
+\end{figure}
+
+\clearpage
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=0.80\textheight,keepaspectratio]{capturas/comparador.png}
+\caption{Comparador MODIS/VIIRS. Totales, cobertura, días activos y serie mensual con el mismo periodo y territorio para ambos sensores.}
+\label{fig:comparador}
+\end{figure}
+
+\clearpage
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=0.80\textheight,keepaspectratio]{capturas/metodologia.png}
+\caption{Página de metodología. Fuentes, cadena de armonización, confianza, límites y acceso al anexo técnico de reproducibilidad.}
+\label{fig:metodologia}
+\end{figure}
+\clearpage
+
+% =====================================================================
+\section{Tablas estadísticas complementarias}
+\label{anexo:tablas}
+
+\subsection{Confianza por sensor}
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\textbf{Confianza} & \textbf{MODIS} & \textbf{VIIRS} & \textbf{Total} \\
+\midrule
+Baja & 1\,298 & 5\,324 & 6\,622 \\
+Nominal & 12\,537 & 87\,268 & 99\,805 \\
+Alta & 6\,547 & 3\,755 & 10\,302 \\
+\midrule
+\textbf{Total} & \textbf{20\,382} & \textbf{96\,347} & \textbf{116\,729} \\
+\bottomrule
+\end{tabular}
+\caption{Confianza normalizada por sensor en el dataset completo. Las escalas de origen no son equivalentes.}
+\label{tab:confianza-sensor}
+\end{table}
+
+\subsection{Día y noche por sensor}
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\textbf{Periodo} & \textbf{MODIS} & \textbf{VIIRS} & \textbf{Total} \\
+\midrule
+Día & 15\,261 & 66\,925 & 82\,186 \\
+Noche & 5\,121 & 29\,422 & 34\,543 \\
+\midrule
+\textbf{Total} & \textbf{20\,382} & \textbf{96\,347} & \textbf{116\,729} \\
+\bottomrule
+\end{tabular}
+\caption{Detecciones diurnas y nocturnas por sensor.}
+\label{tab:daynight}
+\end{table}
+
+\subsection{Provincias con más detecciones en el dataset completo}
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}lrl@{}}
+\toprule
+\textbf{Provincia} & \textbf{Detecciones} & \textbf{Participación} \\
+\midrule
+Galápagos & 19\,531 & 16,73\,\% \\
+Guayas & 17\,760 & 15,21\,\% \\
+Manabí & 17\,755 & 15,21\,\% \\
+Los Ríos & 10\,347 & 8,86\,\% \\
+Loja & 9\,856 & 8,44\,\% \\
+Morona Santiago & 8\,835 & 7,57\,\% \\
+Sucumbíos & 5\,693 & 4,88\,\% \\
+Orellana & 3\,230 & 2,77\,\% \\
+Esmeraldas & 2\,537 & 2,17\,\% \\
+El Oro & 2\,440 & 2,09\,\% \\
+\bottomrule
+\end{tabular}
+\caption{Provincias con más detecciones en el dataset completo. Galápagos incluye actividad volcánica.}
+\label{tab:provincias-full}
+\end{table}
+
+\subsection{Comparación por región en la ventana}
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{Región} & \textbf{MODIS} & \textbf{VIIRS} & \textbf{Total} & \textbf{Participación} \\
+\midrule
+Costa & 1\,288 & 7\,969 & 9\,257 & 52,71\,\% \\
+Sierra & 891 & 4\,693 & 5\,584 & 31,80\,\% \\
+Amazonía & 479 & 2\,233 & 2\,712 & 15,44\,\% \\
+Galápagos & 6 & 3 & 9 & 0,05\,\% \\
+\midrule
+\textbf{Total} & \textbf{2\,664} & \textbf{14\,898} & \textbf{17\,562} & \textbf{100\,\%} \\
+\bottomrule
+\end{tabular}
+\caption{Detecciones por región y sensor en la ventana por defecto.}
+\label{tab:region-ventana}
+\end{table}
+
+\subsection{Alertas ambientales}
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}lrl@{}}
+\toprule
+\textbf{Dimensión} & \textbf{Alertas} & \textbf{Descripción} \\
+\midrule
+Predictivas & 56 & Celda de riesgo Alto o Extremo que intersecta un polígono SNAP. \\
+Observadas & 133 & Evento con al menos una detección puntual dentro de un polígono SNAP. \\
+Críticas & 142 & Prioridad más alta según la regla de cruce. \\
+Altas & 47 & Prioridad alta según la regla de cruce. \\
+\midrule
+\textbf{Total} & \textbf{189} & Alertas efímeras, recalculadas en cada consulta. \\
+\bottomrule
+\end{tabular}
+\caption{Composición de las alertas ambientales. Una alerta puede contarse en más de una dimensión.}
+\label{tab:alertas}
+\end{table}
+
+\subsection{Métricas de validación y prueba}
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+\textbf{$h$} & \textbf{ROC val.} & \textbf{PR val.} & \textbf{ROC prueba} & \textbf{PR prueba} & \textbf{Brier prueba} \\
+\midrule
+0 & 0,9433 & 0,2274 & 0,9128 & 0,1504 & 0,0056 \\
+1 & 0,9308 & 0,2867 & 0,8999 & 0,1770 & 0,0102 \\
+2 & 0,9283 & 0,3497 & 0,8946 & 0,2146 & 0,0141 \\
+3 & 0,9255 & 0,4006 & 0,8912 & 0,2514 & 0,0175 \\
+4 & 0,9225 & 0,4347 & 0,8886 & 0,2670 & 0,0209 \\
+5 & 0,9197 & 0,4602 & 0,8852 & 0,2863 & 0,0238 \\
+6 & 0,9188 & 0,4858 & 0,8843 & 0,3037 & 0,0266 \\
+7 & 0,9179 & 0,5030 & 0,8825 & 0,3177 & 0,0292 \\
+\bottomrule
+\end{tabular}
+\caption{Métricas de validación y prueba por horizonte.}
+\label{tab:metricas-val}
+\end{table}
+
+\subsection{Umbrales de las bandas de riesgo}
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+\textbf{$h$} & \textbf{p50} & \textbf{p85} & \textbf{p95} \\
+\midrule
+0 & 0,000558 & 0,008590 & 0,047356 \\
+1 & 0,001682 & 0,022829 & 0,095513 \\
+3 & 0,002824 & 0,046968 & 0,149573 \\
+7 & 0,005054 & 0,086304 & 0,245562 \\
+\bottomrule
+\end{tabular}
+\caption{Umbrales de probabilidad usados para las bandas Bajo, Medio, Alto y Extremo.}
+\label{tab:umbrales}
+\end{table}
+
+% =====================================================================
+\section{Repositorio, licencia y estructura}
+\label{anexo:repositorio}
+
+\subsection{Enlaces y versiones}
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}L{4.6cm}L{10.4cm}@{}}
+\toprule
+\textbf{Recurso} & \textbf{Enlace o versión} \\
+\midrule
+Repositorio & \url{https://github.com/Jdquimbiulco/FuegoClaro} \\
+Frontend en vivo & \url{https://fuegoclaro-frontend.onrender.com} \\
+Backend en vivo & \url{https://fuegoclaro-backend.onrender.com/api/v1/health} \\
+Release & v1.0.0 \\
+Versión de datos & \texttt{fuegoclaro-20261113T003529Z} \\
+Versión del modelo & \texttt{fuegoclaro-risk-20261114T225413Z} \\
+Licencia & MIT \\
+\bottomrule
+\end{tabularx}
+\caption{Recursos y versiones del proyecto.}
+\label{tab:recursos}
+\end{table}
+
+\subsection{Licencia}
+El código se distribuye bajo licencia MIT. La licencia permite usar, copiar, modificar, fusionar, publicar, distribuir, sublicenciar y vender copias del software, siempre que se conserve el aviso de copyright y el texto de la licencia. El software se entrega “tal cual”, sin garantías.
+
+Los datos de NASA FIRMS, Natural Earth, SNAP, Open-Meteo y Esri conservan sus propias condiciones y atribuciones. La licencia MIT del código no se extiende automáticamente a esos datos ni a las teselas de mapa.
+
+\subsection{Cómo citar}
+\begin{lstlisting}[language=bash]
+@misc{fuegoclaro2026,
+  title  = {FuegoClaro: plataforma de armonizacion y exploracion
+            de focos de calor MODIS y VIIRS en Ecuador},
+  author = {Equipo SputinkSP},
+  year   = {2026},
+  note   = {NASA International Space Apps Challenge 2026,
+            sede Sangolqui - ESPE},
+  url    = {https://github.com/Jdquimbiulco/FuegoClaro}
+}
+\end{lstlisting}
+
+\subsection{Estructura resumida}
+\begin{lstlisting}[language=bash]
+Hackaton/
+  backend/
+    app/
+      api/v1/endpoints/
+      core/
+      domain/
+      ml/
+      services/
+    requirements.txt
+  frontend/
+    src/
+      components/
+      context/
+      hooks/
+      pages/
+      services/
+  scripts/
+  data/
+    processed/
+    regions/
+    samples/
+  tests/backend/
+  docs/
+  docker-compose.yml
+  Makefile
+\end{lstlisting}
+
+\subsection{Contribución}
+Las contribuciones deben conservar el contrato de errores, las advertencias científicas y la separación de capas. Antes de enviar un cambio se recomienda ejecutar las pruebas, el build del frontend y verificar que las cifras del manifiesto sigan siendo consistentes. Los cambios de datos deben acompañarse de una nueva versión y de la actualización del manifiesto.
+
+% =====================================================================
+\section{Guion de demostración}
+\label{anexo:demo}
+
+\subsection{Preparación}
+\begin{enumerate}
+  \item Verificar \texttt{/health} y abrir la aplicación 10 minutos antes.
+  \item Confirmar que el backend no esté suspendido; si lo está, hacer una consulta de calentamiento.
+  \item Dejar abierta la pestaña del dashboard y una segunda pestaña en el mapa.
+  \item Tener a mano el CSV de exportación y la página de metodología.
+  \item Preparar una captura de respaldo por si falla la red.
+\end{enumerate}
+
+\subsection{Guion de siete minutos}
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}L{1.5cm}L{5.6cm}L{7.9cm}@{}}
+\toprule
+\textbf{Tiempo} & \textbf{Acción} & \textbf{Mensaje clave} \\
+\midrule
+0:00--0:40 & Abrir el dashboard. & “Armonizamos 116\,729 detecciones de MODIS y VIIRS para Ecuador.” \\
+0:40--1:30 & Señalar KPIs y serie mensual. & “En el último año hay 17\,562 detecciones; la Costa concentra la mayor actividad.” \\
+1:30--2:20 & Cambiar a la provincia Manabí. & “Los filtros se sincronizan con la URL; la vista se puede compartir.” \\
+2:20--3:20 & Ir al mapa y activar riesgo y SNAP. & “El riesgo es probabilidad de detección futura, no incendio confirmado.” \\
+3:20--4:10 & Abrir el calendario. & “Diciembre de 2025 y agosto de 2026 son los periodos críticos.” \\
+4:10--5:00 & Abrir el comparador. & “VIIRS tiene 5,59 veces más detecciones, pero no más área quemada.” \\
+5:00--5:40 & Mostrar una alerta ambiental. & “Cruzamos celdas de riesgo y eventos con 81 áreas protegidas.” \\
+5:40--6:20 & Abrir metodología y limitaciones. & “Declaramos cobertura, confianza y límites; no inventamos un índice.” \\
+6:20--7:00 & Cerrar con la exportación y el repositorio. & “Todo es reproducible: API, CSV, scripts y pruebas.” \\
+\bottomrule
+\end{tabularx}
+\caption{Guion sugerido para la demostración.}
+\label{tab:demo}
+\end{table}
+
+\subsection{Preguntas frecuentes del jurado}
+\begin{table}[H]
+\centering
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}L{5.4cm}L{9.6cm}@{}}
+\toprule
+\textbf{Pregunta} & \textbf{Respuesta sugerida} \\
+\midrule
+¿Una detección es un incendio? & No. Es una anomalía térmica; puede ser quema agrícola, industria o volcán. \\
+¿Por qué VIIRS tiene más? & Menor tamaño de píxel, mayor sensibilidad y más días de cobertura. \\
+¿Miden área quemada? & No. Mostramos conteos y FRP; el área quemada requiere otro producto. \\
+¿El modelo predice incendios? & Predice la probabilidad de una detección futura por celda y horizonte. \\
+¿Cuál es la precisión? & ROC-AUC 0,88--0,91; PR-AUC 0,15--0,32; las bandas son relativas. \\
+¿Qué falta? & Validación de campo, área quemada, NOAA-21, notificaciones y auditoría de accesibilidad. \\
+¿Es oficial? & No. Es una herramienta exploratoria; no sustituye alertas oficiales. \\
+\bottomrule
+\end{tabularx}
+\caption{Preguntas frecuentes y respuestas para la demostración.}
+\label{tab:qa}
+\end{table}
+
+\subsection{Plan de contingencia}
+\begin{itemize}
+  \item \textbf{Backend suspendido}: abrir la copia local con Docker o usar capturas y el CSV.
+  \item \textbf{Sin Internet}: mostrar las capturas del Anexo~C y el video de respaldo.
+  \item \textbf{Mapa sin teselas}: continuar con el dashboard y el comparador; explicar la capa.
+  \item \textbf{Consulta lenta}: reducir el periodo o la provincia; el estado de carga es visible.
+  \item \textbf{Pregunta fuera de alcance}: responder con la limitación documentada y el trabajo futuro.
+\end{itemize}
+
+% =====================================================================
+\section{Manual de usuario rápido}
+\label{anexo:manual}
+
+\subsection{Primeros pasos}
+Al abrir la aplicación se carga el dashboard con la ventana por defecto y el panel analítico. La barra superior permite cambiar el tema, consultar la fuente de datos y exportar el CSV; el menú lateral lleva a Dashboard, Mapa, Calendario, Comparador y Metodología.
+
+\subsection{Filtros}
+\begin{itemize}
+  \item \textbf{Periodo}: fechas de inicio y fin; los atajos permiten 30 días, 90 días o un año.
+  \item \textbf{Región}: Costa, Sierra, Amazonía o Galápagos.
+  \item \textbf{Provincia y cantón}: selección simple o múltiple; el cantón depende de la capa disponible.
+  \item \textbf{Sensor}: MODIS, VIIRS o ambos.
+  \item \textbf{Confianza}: baja, nominal o alta.
+\end{itemize}
+Los filtros se reflejan en la URL. Si se comparte el enlace, la otra persona ve el mismo periodo, territorio y sensor.
+
+\subsection{Vistas}
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}L{3.0cm}L{11.8cm}@{}}
+\toprule
+\textbf{Vista} & \textbf{Qué se puede hacer} \\
+\midrule
+Dashboard & Leer KPIs, serie mensual, ranking de provincias, confianza y recomendaciones. \\
+Mapa & Explorar detecciones, activar riesgo, SNAP y alertas, cambiar mapa base y exportar. \\
+Calendario & Ver el conteo diario, la intensidad relativa y el detalle por sensor. \\
+Comparador & Contrastar MODIS y VIIRS con el mismo periodo y territorio. \\
+Metodología & Consultar fuentes, pipeline, confianza, límites, API y comandos. \\
+\bottomrule
+\end{tabularx}
+\caption{Vistas principales y acciones disponibles.}
+\label{tab:vistas}
+\end{table}
+
+\subsection{Mapa}
+El mapa permite activar o desactivar capas de detecciones, riesgo, áreas protegidas y alertas. El selector de horizonte cambia la capa de riesgo (0, 1, 3 o 7 días). Los mapas base son oscuro, satélite y relieve. Al hacer clic en una detección se muestra sensor, fecha local, hora, confianza, FRP y provincia. El botón de exportación descarga el CSV con los filtros activos.
+
+\subsection{Exportación}
+La exportación usa el endpoint \texttt{/export/detections.csv} con los mismos filtros de la vista. El archivo incluye los campos canónicos y puede abrirse con cualquier hoja de cálculo o con Pandas. Para análisis reproducibles se recomienda guardar también la fecha de consulta y la versión del dataset.
+
+\subsection{Buenas prácticas}
+\begin{itemize}
+  \item Leer la advertencia científica antes de interpretar un mapa.
+  \item No sumar MODIS y VIIRS como si fueran la misma unidad.
+  \item Revisar la cobertura y los días activos antes de comparar.
+  \item Usar la confianza como contexto, no como confirmación.
+  \item No interpretar Galápagos sin considerar la actividad volcánica.
+  \item Ante un fuego observado, contactar al 911 y a las autoridades.
+\end{itemize}
+
+\subsection{Problemas frecuentes}
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}L{5.0cm}L{10.0cm}@{}}
+\toprule
+\textbf{Problema} & \textbf{Qué hacer} \\
+\midrule
+La página no carga datos & Esperar unos segundos si el backend estaba suspendido; recargar. \\
+El mapa está vacío & Revisar el periodo y los filtros; ampliar la ventana temporal. \\
+No aparece el cantón & La capa cantonal no está disponible para ese registro. \\
+El CSV está vacío & El filtro no tiene detecciones; ampliar periodo o territorio. \\
+Un gráfico no se dibuja & Recargar; revisar la consola del navegador. \\
+\bottomrule
+\end{tabularx}
+\caption{Soluciones rápidas para el usuario.}
+\label{tab:problemas-usuario}
+\end{table}
+
+\vfill
+\begin{center}
+\small\color{slate}
+\textbf{Fin del informe}\\[0.3em]
+FuegoClaro · Equipo SputinkSP · NASA Space Apps Challenge 2026 · Sangolquí — ESPE
+\end{center}
+
+\end{document}

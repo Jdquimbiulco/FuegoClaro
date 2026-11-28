@@ -1,0 +1,122 @@
+\babel@toc {spanish}{}\relax 
+\contentsline {section}{\numberline {1}Resumen ejecutivo}{1}{section.1}%
+\contentsline {subsection}{\numberline {1.1}Descripción general del proyecto}{1}{subsection.1.1}%
+\contentsline {subsection}{\numberline {1.2}Problema identificado}{1}{subsection.1.2}%
+\contentsline {subsection}{\numberline {1.3}Solución propuesta}{1}{subsection.1.3}%
+\contentsline {subsection}{\numberline {1.4}Principales funcionalidades}{2}{subsection.1.4}%
+\contentsline {subsection}{\numberline {1.5}Resultados obtenidos}{2}{subsection.1.5}%
+\contentsline {section}{\numberline {2}Introducción}{3}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Contexto del proyecto}{3}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}Importancia del monitoreo de focos de calor}{3}{subsection.2.2}%
+\contentsline {subsection}{\numberline {2.3}Uso de tecnologías satelitales}{3}{subsection.2.3}%
+\contentsline {subsection}{\numberline {2.4}Justificación del proyecto}{3}{subsection.2.4}%
+\contentsline {subsection}{\numberline {2.5}Alcance de la solución}{4}{subsection.2.5}%
+\contentsline {section}{\numberline {3}Planteamiento del problema}{5}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Descripción del problema}{5}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}Diferencias entre MODIS y VIIRS}{5}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.3}Problemática de integración de datos}{5}{subsection.3.3}%
+\contentsline {subsection}{\numberline {3.4}Usuarios beneficiarios}{6}{subsection.3.4}%
+\contentsline {subsection}{\numberline {3.5}Pregunta de investigación}{6}{subsection.3.5}%
+\contentsline {section}{\numberline {4}Objetivos}{7}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Objetivo general}{7}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}Objetivos específicos}{7}{subsection.4.2}%
+\contentsline {section}{\numberline {5}Marco teórico y científico}{8}{section.5}%
+\contentsline {subsection}{\numberline {5.1}Teledetección satelital}{8}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}Detección de anomalías térmicas}{8}{subsection.5.2}%
+\contentsline {subsection}{\numberline {5.3}Sensor MODIS}{8}{subsection.5.3}%
+\contentsline {subsection}{\numberline {5.4}Sensor VIIRS}{8}{subsection.5.4}%
+\contentsline {subsection}{\numberline {5.5}Diferencias entre sensores}{9}{subsection.5.5}%
+\contentsline {subsection}{\numberline {5.6}Resolución espacial y temporal}{9}{subsection.5.6}%
+\contentsline {subsection}{\numberline {5.7}Limitaciones de los sensores}{9}{subsection.5.7}%
+\contentsline {subsection}{\numberline {5.8}Armonización de datos satelitales}{9}{subsection.5.8}%
+\contentsline {subsection}{\numberline {5.9}Aplicaciones en el monitoreo}{9}{subsection.5.9}%
+\contentsline {section}{\numberline {6}Fuentes de datos NASA}{10}{section.6}%
+\contentsline {subsection}{\numberline {6.1}Plataformas oficiales utilizadas}{10}{subsection.6.1}%
+\contentsline {subsection}{\numberline {6.2}Datasets MODIS utilizados}{10}{subsection.6.2}%
+\contentsline {subsection}{\numberline {6.3}Datasets VIIRS utilizados}{10}{subsection.6.3}%
+\contentsline {subsection}{\numberline {6.4}Variables y atributos}{10}{subsection.6.4}%
+\contentsline {subsection}{\numberline {6.5}Cobertura geográfica y temporal}{10}{subsection.6.5}%
+\contentsline {subsection}{\numberline {6.6}Métodos de adquisición}{11}{subsection.6.6}%
+\contentsline {subsection}{\numberline {6.7}Atribución y condiciones de uso}{11}{subsection.6.7}%
+\contentsline {subsection}{\numberline {6.8}Referencias oficiales}{11}{subsection.6.8}%
+\contentsline {section}{\numberline {7}Metodología de armonización}{12}{section.7}%
+\contentsline {subsection}{\numberline {7.1}Descripción general}{12}{subsection.7.1}%
+\contentsline {subsection}{\numberline {7.2}Adquisición de datos}{12}{subsection.7.2}%
+\contentsline {subsection}{\numberline {7.3}Limpieza y preprocesamiento}{12}{subsection.7.3}%
+\contentsline {subsection}{\numberline {7.4}Normalización de atributos}{13}{subsection.7.4}%
+\contentsline {subsection}{\numberline {7.5}Armonización espacial}{13}{subsection.7.5}%
+\contentsline {subsection}{\numberline {7.6}Armonización temporal}{13}{subsection.7.6}%
+\contentsline {subsection}{\numberline {7.7}Comparación de detecciones}{14}{subsection.7.7}%
+\contentsline {paragraph}{Definición formal del agregado.}{14}{paragraph*.1}%
+\contentsline {subsection}{\numberline {7.8}Tratamiento de diferencias y limitaciones}{14}{subsection.7.8}%
+\contentsline {subsection}{\numberline {7.9}Validación del procedimiento}{14}{subsection.7.9}%
+\contentsline {subsection}{\numberline {7.10}Generación de datos armonizados}{15}{subsection.7.10}%
+\contentsline {section}{\numberline {8}Análisis de datos}{16}{section.8}%
+\contentsline {subsection}{\numberline {8.1}Análisis exploratorio}{16}{subsection.8.1}%
+\contentsline {subsection}{\numberline {8.2}Distribución espacial}{16}{subsection.8.2}%
+\contentsline {subsection}{\numberline {8.3}Distribución temporal}{17}{subsection.8.3}%
+\contentsline {subsection}{\numberline {8.4}Comparación estadística entre sensores}{17}{subsection.8.4}%
+\contentsline {subsection}{\numberline {8.5}Visualización de resultados}{19}{subsection.8.5}%
+\contentsline {subsection}{\numberline {8.6}Modelos predictivos o probabilísticos}{19}{subsection.8.6}%
+\contentsline {subsection}{\numberline {8.7}Interpretación y límites}{20}{subsection.8.7}%
+\contentsline {paragraph}{Anomalías estadísticas y control de comparaciones múltiples.}{21}{paragraph*.5}%
+\contentsline {section}{\numberline {9}Arquitectura y diseño del sistema}{22}{section.9}%
+\contentsline {subsection}{\numberline {9.1}Arquitectura general}{22}{subsection.9.1}%
+\contentsline {subsection}{\numberline {9.2}Diagrama de arquitectura}{22}{subsection.9.2}%
+\contentsline {subsection}{\numberline {9.3}Tecnologías utilizadas}{22}{subsection.9.3}%
+\contentsline {subsection}{\numberline {9.4}Diseño del frontend}{22}{subsection.9.4}%
+\contentsline {subsection}{\numberline {9.5}Diseño del backend}{23}{subsection.9.5}%
+\contentsline {subsection}{\numberline {9.6}Procesamiento y almacenamiento}{23}{subsection.9.6}%
+\contentsline {subsection}{\numberline {9.7}Integración de componentes}{23}{subsection.9.7}%
+\contentsline {subsection}{\numberline {9.8}APIs y servicios externos}{24}{subsection.9.8}%
+\contentsline {subsection}{\numberline {9.9}Diseño de interfaces}{24}{subsection.9.9}%
+\contentsline {section}{\numberline {10}Desarrollo e implementación}{28}{section.10}%
+\contentsline {subsection}{\numberline {10.1}Configuración del entorno}{28}{subsection.10.1}%
+\contentsline {subsection}{\numberline {10.2}Implementación del backend}{28}{subsection.10.2}%
+\contentsline {subsection}{\numberline {10.3}Implementación del frontend}{29}{subsection.10.3}%
+\contentsline {subsection}{\numberline {10.4}Integración MODIS y VIIRS}{29}{subsection.10.4}%
+\contentsline {subsection}{\numberline {10.5}Mapa interactivo}{29}{subsection.10.5}%
+\contentsline {subsection}{\numberline {10.6}Filtros geográficos y temporales}{32}{subsection.10.6}%
+\contentsline {subsection}{\numberline {10.7}Visualización de estadísticas}{32}{subsection.10.7}%
+\contentsline {subsection}{\numberline {10.8}Integración de IA}{32}{subsection.10.8}%
+\contentsline {section}{\numberline {11}Pruebas y validación}{37}{section.11}%
+\contentsline {subsection}{\numberline {11.1}Estrategia de pruebas}{37}{subsection.11.1}%
+\contentsline {subsection}{\numberline {11.2}Pruebas funcionales}{37}{subsection.11.2}%
+\contentsline {subsection}{\numberline {11.3}Pruebas de integración}{37}{subsection.11.3}%
+\contentsline {subsection}{\numberline {11.4}Validación de datos satelitales}{38}{subsection.11.4}%
+\contentsline {subsection}{\numberline {11.5}Pruebas de armonización}{38}{subsection.11.5}%
+\contentsline {subsection}{\numberline {11.6}Acceso público y actualización del proyecto}{38}{subsection.11.6}%
+\contentsline {subsection}{\numberline {11.7}Evidencias y capturas}{39}{subsection.11.7}%
+\contentsline {subsection}{\numberline {11.8}Errores identificados y comprobaciones}{39}{subsection.11.8}%
+\contentsline {section}{\numberline {12}Resultados}{39}{section.12}%
+\contentsline {subsection}{\numberline {12.1}Funcionalidades desarrolladas}{39}{subsection.12.1}%
+\contentsline {subsection}{\numberline {12.2}Resultados de la armonización}{39}{subsection.12.2}%
+\contentsline {subsection}{\numberline {12.3}Resultados del análisis}{42}{subsection.12.3}%
+\contentsline {subsection}{\numberline {12.4}Demostración del prototipo}{42}{subsection.12.4}%
+\contentsline {subsection}{\numberline {12.5}Comparación con objetivos}{42}{subsection.12.5}%
+\contentsline {section}{\numberline {13}Impacto y aplicabilidad}{44}{section.13}%
+\contentsline {subsection}{\numberline {13.1}Beneficios}{44}{subsection.13.1}%
+\contentsline {subsection}{\numberline {13.2}Usuarios potenciales}{44}{subsection.13.2}%
+\contentsline {subsection}{\numberline {13.3}Aplicabilidad territorial}{44}{subsection.13.3}%
+\contentsline {subsection}{\numberline {13.4}Escalabilidad}{44}{subsection.13.4}%
+\contentsline {subsection}{\numberline {13.5}Mejoras futuras}{44}{subsection.13.5}%
+\contentsline {section}{\numberline {14}Limitaciones del proyecto}{45}{section.14}%
+\contentsline {subsection}{\numberline {14.1}Datos MODIS}{45}{subsection.14.1}%
+\contentsline {subsection}{\numberline {14.2}Datos VIIRS}{45}{subsection.14.2}%
+\contentsline {subsection}{\numberline {14.3}Armonización}{45}{subsection.14.3}%
+\contentsline {subsection}{\numberline {14.4}Límites técnicos}{45}{subsection.14.4}%
+\contentsline {section}{\numberline {15}Conclusiones}{46}{section.15}%
+\contentsline {subsection}{\numberline {15.1}Cumplimiento de objetivos}{46}{subsection.15.1}%
+\contentsline {subsection}{\numberline {15.2}Principales hallazgos}{46}{subsection.15.2}%
+\contentsline {subsection}{\numberline {15.3}Aportes del proyecto}{46}{subsection.15.3}%
+\contentsline {subsection}{\numberline {15.4}Recomendaciones}{46}{subsection.15.4}%
+\contentsline {section}{\numberline {16}Transparencia y uso de inteligencia artificial}{47}{section.16}%
+\contentsline {subsection}{\numberline {16.1}Declaración del equipo}{47}{subsection.16.1}%
+\contentsline {subsection}{\numberline {16.2}Codex y OpenCode: apoyo al desarrollo}{47}{subsection.16.2}%
+\contentsline {subsection}{\numberline {16.3}Antigravity: roles y división del trabajo}{47}{subsection.16.3}%
+\contentsline {subsection}{\numberline {16.4}Asistencia en la elección del modelo}{47}{subsection.16.4}%
+\contentsline {subsection}{\numberline {16.5}Ideas, resultados e interpretación}{47}{subsection.16.5}%
+\contentsline {subsection}{\numberline {16.6}Diferencia entre asistentes y modelo del proyecto}{48}{subsection.16.6}%
+\contentsline {subsection}{\numberline {16.7}Revisión humana y responsabilidad final}{48}{subsection.16.7}%
+\contentsline {subsection}{\numberline {16.8}Créditos y licencia}{48}{subsection.16.8}%
+\contentsline {section}{\numberline {17}Referencias bibliográficas}{49}{section.17}%

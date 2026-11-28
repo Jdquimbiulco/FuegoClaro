@@ -1,0 +1,49 @@
+\babel@toc {spanish}{}\relax 
+\contentsline {table}{\numberline {1}{\ignorespaces Módulos principales y estado de implementación.}}{10}{table.caption.1}%
+\contentsline {table}{\numberline {2}{\ignorespaces Resultados verificables del proyecto al 15 de noviembre de 2026.}}{10}{table.caption.2}%
+\contentsline {table}{\numberline {3}{\ignorespaces Diferencias relevantes entre MODIS y VIIRS para la armonización.}}{13}{table.caption.3}%
+\contentsline {table}{\numberline {4}{\ignorespaces Usuarios beneficiarios y necesidades.}}{14}{table.caption.4}%
+\contentsline {table}{\numberline {5}{\ignorespaces Objetivos específicos, evidencia y estado.}}{15}{table.caption.5}%
+\contentsline {table}{\numberline {6}{\ignorespaces Plataformas y fuentes utilizadas.}}{18}{table.caption.6}%
+\contentsline {table}{\numberline {7}{\ignorespaces Campos principales del esquema canónico.}}{19}{table.caption.7}%
+\contentsline {table}{\numberline {8}{\ignorespaces Registros descargados y publicados por producto. La diferencia corresponde a puntos fuera de las provincias de Ecuador.}}{19}{table.caption.8}%
+\contentsline {table}{\numberline {9}{\ignorespaces Normalización de confianza sin falsa equivalencia.}}{21}{table.caption.10}%
+\contentsline {table}{\numberline {10}{\ignorespaces Productos generados por la cadena de armonización.}}{23}{table.caption.11}%
+\contentsline {table}{\numberline {11}{\ignorespaces Detecciones por año y sensor en el dataset completo. 2026 llega hasta el 12 de noviembre.}}{24}{table.caption.12}%
+\contentsline {table}{\numberline {12}{\ignorespaces Detecciones por región natural y sensor en el dataset completo.}}{24}{table.caption.13}%
+\contentsline {table}{\numberline {13}{\ignorespaces Provincias con más detecciones en la ventana por defecto.}}{24}{table.caption.14}%
+\contentsline {table}{\numberline {14}{\ignorespaces Calendario mensual de 2026. Noviembre llega hasta el día 12 y diciembre no tiene datos porque el corte es el 12 de noviembre.}}{25}{table.caption.15}%
+\contentsline {table}{\numberline {15}{\ignorespaces Comparación MODIS/VIIRS en la ventana por defecto. Los conteos y el FRP no miden superficie quemada.}}{25}{table.caption.16}%
+\contentsline {table}{\numberline {16}{\ignorespaces Métricas de prueba del modelo de riesgo por horizonte. La prevalencia aumenta con $h$, lo que también eleva el PR-AUC.}}{27}{table.caption.17}%
+\contentsline {table}{\numberline {17}{\ignorespaces Tecnologías principales.}}{29}{table.caption.19}%
+\contentsline {table}{\numberline {18}{\ignorespaces Servicios externos integrados.}}{30}{table.caption.20}%
+\contentsline {table}{\numberline {19}{\ignorespaces Estructura principal del repositorio.}}{31}{table.caption.21}%
+\contentsline {table}{\numberline {20}{\ignorespaces Endpoints de la API v1 implementados y verificados.}}{32}{table.caption.22}%
+\contentsline {table}{\numberline {21}{\ignorespaces Elementos de la interfaz y su función.}}{33}{table.caption.23}%
+\contentsline {table}{\numberline {22}{\ignorespaces Scripts principales y su responsabilidad.}}{33}{table.caption.24}%
+\contentsline {table}{\numberline {23}{\ignorespaces Distribución de las pruebas automatizadas.}}{34}{table.caption.25}%
+\contentsline {table}{\numberline {24}{\ignorespaces Resultados verificados de la ventana por defecto.}}{36}{table.caption.26}%
+\contentsline {table}{\numberline {25}{\ignorespaces Eventos agrupados en la ventana por defecto según las reglas de severidad.}}{36}{table.caption.27}%
+\contentsline {table}{\numberline {26}{\ignorespaces Principales anomalías de la ventana por defecto. Todas superan $|z|\ge 2{,}5$ y $q\le 0{,}05$.}}{37}{table.caption.28}%
+\contentsline {table}{\numberline {27}{\ignorespaces Distribución de celdas por banda de riesgo.}}{37}{table.caption.29}%
+\contentsline {table}{\numberline {28}{\ignorespaces Comparación con baselines en los horizontes 0 y 7. Métricas sobre el conjunto de prueba.}}{38}{table.caption.30}%
+\contentsline {table}{\numberline {29}{\ignorespaces Contraste entre los requisitos del reto y la evidencia disponible.}}{39}{table.caption.31}%
+\contentsline {table}{\numberline {30}{\ignorespaces Contribución potencial a los ODS. No se midió impacto; se describen alineaciones.}}{44}{table.caption.32}%
+\contentsline {table}{\numberline {31}{\ignorespaces Integrantes del equipo SputinkSP.}}{46}{table.caption.33}%
+\contentsline {table}{\numberline {32}{\ignorespaces Fases del proyecto y evidencia asociada.}}{47}{table.caption.34}%
+\contentsline {table}{\numberline {33}{\ignorespaces Riesgos identificados y medidas de mitigación.}}{48}{table.caption.35}%
+\contentsline {table}{\numberline {34}{\ignorespaces Módulos principales del backend.}}{51}{table.caption.37}%
+\contentsline {table}{\numberline {35}{\ignorespaces Variables de entorno documentadas. La clave de FIRMS nunca se expone al frontend.}}{54}{table.caption.39}%
+\contentsline {table}{\numberline {36}{\ignorespaces Problemas frecuentes y soluciones.}}{55}{table.caption.40}%
+\contentsline {table}{\numberline {37}{\ignorespaces Confianza normalizada por sensor en el dataset completo. Las escalas de origen no son equivalentes.}}{61}{table.caption.46}%
+\contentsline {table}{\numberline {38}{\ignorespaces Detecciones diurnas y nocturnas por sensor.}}{61}{table.caption.47}%
+\contentsline {table}{\numberline {39}{\ignorespaces Provincias con más detecciones en el dataset completo. Galápagos incluye actividad volcánica.}}{61}{table.caption.48}%
+\contentsline {table}{\numberline {40}{\ignorespaces Detecciones por región y sensor en la ventana por defecto.}}{62}{table.caption.49}%
+\contentsline {table}{\numberline {41}{\ignorespaces Composición de las alertas ambientales. Una alerta puede contarse en más de una dimensión.}}{62}{table.caption.50}%
+\contentsline {table}{\numberline {42}{\ignorespaces Métricas de validación y prueba por horizonte.}}{62}{table.caption.51}%
+\contentsline {table}{\numberline {43}{\ignorespaces Umbrales de probabilidad usados para las bandas Bajo, Medio, Alto y Extremo.}}{63}{table.caption.52}%
+\contentsline {table}{\numberline {44}{\ignorespaces Recursos y versiones del proyecto.}}{63}{table.caption.53}%
+\contentsline {table}{\numberline {45}{\ignorespaces Guion sugerido para la demostración.}}{65}{table.caption.54}%
+\contentsline {table}{\numberline {46}{\ignorespaces Preguntas frecuentes y respuestas para la demostración.}}{65}{table.caption.55}%
+\contentsline {table}{\numberline {47}{\ignorespaces Vistas principales y acciones disponibles.}}{66}{table.caption.56}%
+\contentsline {table}{\numberline {48}{\ignorespaces Soluciones rápidas para el usuario.}}{67}{table.caption.57}%
